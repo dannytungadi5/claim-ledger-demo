@@ -62,7 +62,7 @@
   html.js .layers{position:relative}
   .v{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.6;margin:0;
     width:100%;color:var(--ink)}
-  .pre{display:block;text-align:justify;text-align-last:justify;hyphens:auto}
+  .pre{display:block;text-align:left}
   .figrow{display:block;text-align:center;margin:.22em 0 0}
   .fig{display:inline-block;font-family:var(--serif);font-weight:400;
     font-size:clamp(2.9rem,9.4vw,7rem);line-height:1.04;letter-spacing:-.02em;
@@ -74,7 +74,7 @@
   html.js .stage{padding-bottom:58px}
   html.js .layer.id{clip-path:polygon(0 0, calc(var(--x) - 8px ) 0, calc(var(--x) - 8px - 0.19px ) 4.17%, calc(var(--x) - 8px + 0.24px ) 8.33%, calc(var(--x) - 8px + 1.70px ) 12.50%, calc(var(--x) - 8px - 0.14px ) 16.67%, calc(var(--x) - 8px + 0.03px ) 20.83%, calc(var(--x) - 8px + 0.35px ) 25.00%, calc(var(--x) - 8px - 1.26px ) 29.17%, calc(var(--x) - 8px + 0.05px ) 33.33%, calc(var(--x) - 8px + 0.52px ) 37.50%, calc(var(--x) - 8px + 1.17px ) 41.67%, calc(var(--x) - 8px - 1.62px ) 45.83%, calc(var(--x) - 8px - 0.79px ) 50.00%, calc(var(--x) - 8px - 1.64px ) 54.17%, calc(var(--x) - 8px + 1.24px ) 58.33%, calc(var(--x) - 8px + 0.77px ) 62.50%, calc(var(--x) - 8px - 1.83px ) 66.67%, calc(var(--x) - 8px + 1.93px ) 70.83%, calc(var(--x) - 8px + 1.86px ) 75.00%, calc(var(--x) - 8px + 0.62px ) 79.17%, calc(var(--x) - 8px + 0.46px ) 83.33%, calc(var(--x) - 8px - 1.37px ) 87.50%, calc(var(--x) - 8px - 1.94px ) 91.67%, calc(var(--x) - 8px + 0.11px ) 95.83%, calc(var(--x) - 8px ) 100%, 0 100%)}
   html.js .layer.ban{clip-path:polygon(calc(var(--x) + 8px ) 0, 100% 0, 100% 100%, calc(var(--x) + 8px ) 100%, calc(var(--x) + 8px + 0.11px ) 95.83%, calc(var(--x) + 8px - 1.94px ) 91.67%, calc(var(--x) + 8px - 1.37px ) 87.50%, calc(var(--x) + 8px + 0.46px ) 83.33%, calc(var(--x) + 8px + 0.62px ) 79.17%, calc(var(--x) + 8px + 1.86px ) 75.00%, calc(var(--x) + 8px + 1.93px ) 70.83%, calc(var(--x) + 8px - 1.83px ) 66.67%, calc(var(--x) + 8px + 0.77px ) 62.50%, calc(var(--x) + 8px + 1.24px ) 58.33%, calc(var(--x) + 8px - 1.64px ) 54.17%, calc(var(--x) + 8px - 0.79px ) 50.00%, calc(var(--x) + 8px - 1.62px ) 45.83%, calc(var(--x) + 8px + 1.17px ) 41.67%, calc(var(--x) + 8px + 0.52px ) 37.50%, calc(var(--x) + 8px + 0.05px ) 33.33%, calc(var(--x) + 8px - 1.26px ) 29.17%, calc(var(--x) + 8px + 0.35px ) 25.00%, calc(var(--x) + 8px + 0.03px ) 20.83%, calc(var(--x) + 8px - 0.14px ) 16.67%, calc(var(--x) + 8px + 1.70px ) 12.50%, calc(var(--x) + 8px + 0.24px ) 8.33%, calc(var(--x) + 8px - 0.19px ) 4.17%)}
-  html.js .grip{display:block;position:absolute;top:0;bottom:58px;left:var(--x,50%);width:1px;
+  html.js .grip{display:block;position:absolute;top:0;bottom:58px;left:var(--x,72%);width:1px;
     background:var(--ink);transform:translateX(-.5px);touch-action:none;cursor:ew-resize}
   .knob{position:absolute;bottom:0;left:50%;width:34px;height:52px;transform:translate(-50%,100%);
     display:flex;align-items:center;justify-content:center;gap:3px;
@@ -242,19 +242,42 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
   window.addEventListener('resize', align);
 
-  var x = 50;
-  function set(v, announce){
+  // the numbers sit in the middle; the line starts clear of them and only
+  // stops inside one if the reader drags it there
+  function span(){
+    var sr = stage.getBoundingClientRect();
+    var l = 100, r = 0;
+    [].forEach.call(document.querySelectorAll('.fig'), function(f){
+      var b = f.getBoundingClientRect();
+      l = Math.min(l, (b.left - sr.left) / sr.width * 100);
+      r = Math.max(r, (b.right - sr.left) / sr.width * 100);
+    });
+    return { l: l, r: r };
+  }
+  var sp = span();
+  window.addEventListener('resize', function(){ sp = span(); });
+  var HOME = Math.min(94, sp.r + 2);
+  var AWAY = Math.max(6, sp.l - 2);
+
+  var x = HOME;
+  function set(v){
     x = Math.max(0, Math.min(100, v));
     stage.style.setProperty('--x', x + '%');
+    grip.style.left = x + '%';
     grip.setAttribute('aria-valuenow', Math.round(x));
     grip.setAttribute('aria-valuetext', Math.round(x) + ' persen');
   }
-  set(50);
+  set(HOME);
 
   var dragging = false;
+  function place(v){
+    // a light detent: the line does not rest inside a figure, it slips past it
+    if (v > sp.l - 1 && v < sp.r + 1) v = (v < (sp.l + sp.r) / 2) ? sp.l - 1 : sp.r + 1;
+    set(v);
+  }
   function fromEvent(ev){
     var r = stage.getBoundingClientRect();
-    set(((ev.clientX - r.left) / r.width) * 100);
+    place(((ev.clientX - r.left) / r.width) * 100);
   }
   stage.addEventListener('pointerdown', function(ev){
     dragging = true; stage.setPointerCapture(ev.pointerId); fromEvent(ev); ev.preventDefault();
@@ -264,24 +287,24 @@
     stage.addEventListener(t, function(ev){ dragging = false; try{stage.releasePointerCapture(ev.pointerId);}catch(e){} });
   });
   grip.addEventListener('keydown', function(ev){
-    var k = ev.key;
-    if (k === 'ArrowLeft' || k === 'ArrowDown') { set(x - 2); ev.preventDefault(); }
-    else if (k === 'ArrowRight' || k === 'ArrowUp') { set(x + 2); ev.preventDefault(); }
+    var k = ev.key, step = 2;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') { place(x - step); ev.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'ArrowUp') { place(x + step); ev.preventDefault(); }
     else if (k === 'Home') { set(0); ev.preventDefault(); }
     else if (k === 'End') { set(100); ev.preventDefault(); }
   });
 
-  // one small move on arrival, to show the line can be dragged
+  // one move on arrival: out to the Balinese figure and back, so the swap is seen
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
-    var t0 = null, dur = 900;
+    var t0 = null, dur = 1600;
     function step(t){
       if (t0 === null) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
-      var e = 1 - Math.pow(1 - p, 2);
-      set(50 + 6 * Math.sin(Math.PI * e));
+      var e = (1 - Math.cos(Math.PI * p)) / 2;      // 0 -> 1 -> 0
+      set(HOME + (AWAY - HOME) * e);
       if (p < 1) requestAnimationFrame(step);
-      else set(50);
+      else set(HOME);
     }
     requestAnimationFrame(step);
   }
