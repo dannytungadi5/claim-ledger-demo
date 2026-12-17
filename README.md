@@ -1,8 +1,15 @@
 # One proposal, nine claims, one ledger
 
-A single static page that takes one published Wikithon proposal, splits it into nine claims, and ties each claim back to the sentence it came from. Clicking a claim highlights its sentence in the proposal text.
+A single static page that takes one published Wikithon proposal, splits it into nine claims, and ties each claim back to the sentence it came from.
 
-- `index.html` is the whole site: HTML, CSS and a few lines of JavaScript. No framework, no build step, no backend.
+- `index.html` is the whole page: content, styles and one small script. No framework, no build step, no backend.
+- `og.png` is the 1200x630 preview image referenced by the Open Graph and Twitter card tags.
+
+## Reading it without JavaScript
+
+Every word is in the HTML: the proposal text, all nine claims, each claim's original quote, its English gloss, its status, the held-claim box, the two-version block, the ledger and the closing note. No script inserts content.
+
+Each claim is a link to an anchor on its sentence (`#q1` through `#q9`), and the sentence is lit by `:target` in CSS. Selecting a claim therefore works with scripts turned off, and opening `#q5` directly lands on the page with claim 5 already lit. The script only mirrors the current anchor onto the claim card, for browsers that do not support `:has()`.
 
 ## What this is, and what it is not
 
