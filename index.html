@@ -1,766 +1,282 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One proposal, nine claims, one ledger</title>
-<meta name="description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty, with any caveat flagged beside it.">
-<link rel="canonical" href="https://claim-ledger-demo.pages.dev/">
+<title>JejakSuara — satu kalimat, dua versi</title>
+<meta name="description" content="One sentence from a published proposal in Indonesian and in Balinese, laid on top of each other behind a line you can drag. One figure changes: 15,43% or 4,3.">
 <meta name="theme-color" content="#f2ecdf">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Claim ledger demo">
+<meta property="og:site_name" content="JejakSuara">
 <meta property="og:url" content="https://claim-ledger-demo.pages.dev/">
-<meta property="og:title" content="One proposal, nine claims, one ledger">
-<meta property="og:description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty, with any caveat flagged beside it.">
+<meta property="og:title" content="One sentence, two versions, and only one figure can be right">
+<meta property="og:description" content="Drag the line: the Indonesian sentence on the left, the Balinese sentence on the right. The figure changes in place.">
 <meta property="og:image" content="https://claim-ledger-demo.pages.dev/og.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Title card: one proposal split into nine numbered claims, each marked quote present, no source, held, or empty.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="One proposal, nine claims, one ledger">
-<meta name="twitter:description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty, with any caveat flagged beside it.">
-<meta name="twitter:image" content="https://claim-ledger-demo.pages.dev/og.png">
-<meta name="twitter:image:alt" content="Title card: one proposal split into nine numbered claims, each marked quote present, no source, held, or empty.">
+<script>document.documentElement.className+=' js';</script>
 <style>
   :root{
-    /* archival paper, ink, and one accent */
-    --paper:#f2ecdf;
-    --paper-card:#f7f2e7;
-    --paper-deep:#eae1cf;
-    --ink:#191713;
-    --ink-soft:#4a443a;
-    --ink-mute:#5c5446;
-    --line:#d8cdb8;
-    --line-strong:#b9ab90;
-    --vermilion:#a6331c;
-    --vermilion-wash:#f3c8b5;
-    --green:#2c6242;   --green-tint:#e3ebdd;
-    --amber:#7a5209;   --amber-tint:#f4e6c4;
-    --purple:#4f3a7a;  --purple-tint:#e6e0f0;
-    --red:#9c2b17;     --red-tint:#f4ddd4;
+    --paper:#f2ecdf;--paper-card:#f7f2e7;--paper-deep:#eae1cf;
+    --ink:#191713;--ink-soft:#443e34;--ink-mute:#5c5446;
+    --line:#d8cdb8;--line-strong:#b9ab90;
+    --vermilion:#a6331c;--vermilion-wash:#f6d3c2;
+    --green:#2c6242;--green-tint:#e3ebdd;
+    --amber:#7a5209;--amber-tint:#f4e6c4;
+    --purple:#4f3a7a;--purple-tint:#e6e0f0;
+    --red:#9c2b17;--red-tint:#f4ddd4;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
     --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --ease:cubic-bezier(.2,.6,.25,1);
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:var(--paper)}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--sans);font-size:16.5px;line-height:1.6;
-    overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:1140px;margin:0 auto;padding:36px 28px 96px}
-  @media (max-width:560px){.wrap{padding:22px 18px 64px}}
+  html{font-size:17px;-webkit-text-size-adjust:100%;background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:1rem;line-height:1.6;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1160px;margin:0 auto;padding:26px 28px 72px}
+  @media (max-width:640px){.wrap{padding:18px 18px 56px}}
 
-  /* ---------- motion: short, ease-out, nothing bouncy ---------- */
-  @keyframes settle{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-  .fig-num{animation:settle 180ms var(--ease) both}
-  .fig:first-child .fig-num{animation-delay:60ms}
-  .fig + .fig .fig-num{animation-delay:110ms}
-  .wrap > section,.wrap > footer{animation:enter 200ms var(--ease) both}
-  .wrap > section:nth-of-type(1){animation-delay:80ms}
-  .wrap > section:nth-of-type(2){animation-delay:140ms}
-  .wrap > section:nth-of-type(3){animation-delay:200ms}
-  .wrap > footer{animation-delay:250ms}
+  /* ---------- letterhead ---------- */
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding:0 0 12px;border-bottom:1px solid var(--line-strong);margin:0 0 0}
+  .wordmark{font-family:var(--serif);font-size:1rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .wordmark::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.55em;
+    background:var(--ink);transform:translateY(-.04em)}
 
-  /* ---------- head of the page: a letterhead over two columns ---------- */
-  .hero{display:block}
-  @media (min-width:1024px){
-    .hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:0 54px;align-items:start}
-    .hero-r{border-left:1px solid var(--line);padding-left:54px}
-  }
-  .hero-r > *:last-child{margin-bottom:0}
-  .top{margin:0 0 44px}
-  .masthead{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;
-    padding-bottom:12px;border-bottom:1px solid var(--line-strong);margin:0 0 22px;
-  }
-  .wordmark{font-family:var(--serif);font-size:1.02rem;font-weight:600;letter-spacing:.08em}
-  .wordmark::before{
-    content:"";display:inline-block;width:.46em;height:.46em;margin-right:.5em;
-    background:var(--ink);transform:translateY(-.06em);
-  }
-  .masthead-note{font-size:.78rem;letter-spacing:.03em;color:var(--ink-mute)}
-  .kicker{
-    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);
-    margin:0 0 14px;font-weight:600;
-  }
-  h1{
-    font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.3vw,2.3rem);
-    line-height:1.2;letter-spacing:-.005em;margin:0 0 24px;max-width:32ch;text-wrap:balance;
-  }
+  /* ---------- screen one: the wipe ---------- */
+  .s1{padding:38px 0 26px;min-height:calc(100svh - 130px);display:flex;flex-direction:column;justify-content:center}
+  .herowrap{width:100%;max-width:920px;margin:0 auto}
+  .stage{position:relative;padding:0}
+  .labels{display:flex;justify-content:space-between;gap:20px;font-size:1rem;line-height:1.3;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--ink-mute);
+    padding:0 0 12px;border-bottom:1px solid var(--line);margin:0 0 22px}
+  html:not(.js) .labels{display:none}
+  .layers{position:relative;padding:0}
+  .layer{position:relative}
+  .layer .tag{display:none}
+  html:not(.js) .layer .tag{display:block;font-size:1rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-mute);margin:0 0 6px}
+  html:not(.js) .layer + .layer{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+  html.js .layer.ban{position:absolute;inset:0;background:var(--paper);clip-path:inset(0 0 0 var(--x,50%))}
+  .v{font-family:var(--serif);font-size:clamp(1.32rem,2.4vw,2rem);line-height:1.5;margin:0;
+    max-width:40ch;color:var(--ink)}
+  .pre{display:block}
+  .fig{display:inline-block;font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.9rem,9.4vw,7rem);line-height:1.04;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;margin:.12em 0 .04em;color:var(--ink)}
+  .post{display:inline;font-family:var(--serif);font-size:clamp(1.32rem,2.4vw,2rem)}
 
-  /* the two figures, the largest thing on the page */
-  .figures{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:20px 0 16px;margin:0 0 12px;
-  }
-  .fig{padding-right:16px;min-width:0}
-  .fig + .fig{border-left:1px solid var(--line);padding-left:22px;padding-right:0}
-  .fig-label{
-    display:block;font-size:.64rem;line-height:1.45;letter-spacing:.15em;text-transform:uppercase;
-    color:var(--ink-mute);margin:0 0 8px;font-weight:600;
-  }
-  .fig-num{
-    display:block;font-family:var(--serif);font-size:clamp(2.05rem,7vw,4.8rem);
-    line-height:.92;font-variant-numeric:tabular-nums;letter-spacing:-.025em;color:var(--ink);
-  }
-  .fig-cap{display:block;margin:10px 0 0;font-size:.78rem;line-height:1.45;color:var(--ink-soft);max-width:26ch}
-  @media (max-width:1023px){.fig-label{min-height:4.4em;display:flex;align-items:flex-end}}
-  .figures-note{font-size:.88rem;line-height:1.6;color:var(--ink-soft);max-width:62ch;margin:0 0 18px}
-  .opener{font-family:var(--serif);font-size:1.04rem;line-height:1.6;margin:20px 0 0;max-width:46ch}
+  .grip{display:none}
+  @media (max-width:560px){.labels{letter-spacing:.04em;font-size:1rem;gap:12px}}
+  html.js .stage{padding-bottom:50px}
+  html.js .grip{display:block;position:absolute;top:0;bottom:50px;left:var(--x,50%);width:1px;
+    background:var(--ink);transform:translateX(-.5px);touch-action:none;cursor:ew-resize}
+  .knob{position:absolute;bottom:0;left:50%;width:34px;height:52px;transform:translate(-50%,50%);
+    display:flex;align-items:center;justify-content:center;gap:3px;
+    background:var(--paper-card);border:1px solid var(--ink);border-radius:3px;
+    box-shadow:0 2px 0 rgba(25,23,19,.06);color:var(--ink)}
+  .knob svg{width:7px;height:12px;display:block}
+  .grip:focus-visible{outline:none}
+  .grip:focus-visible .knob{outline:2px solid var(--ink);outline-offset:3px}
 
-  /* the hero demonstration: a sentence and the claim chip that lights it */
-  .hero-demo{
-    background:var(--paper-card);border:1px solid var(--line);border-radius:3px;
-    padding:16px 20px 18px;margin:0 0 18px;
-  }
-  .hd-say{font-family:var(--serif);font-size:.98rem;line-height:1.66;margin:0}
-  .hd-lit{border-radius:2px;padding:1px 2px;color:inherit}
-  .hd-chip{
-    display:inline-flex;align-items:center;gap:.55em;white-space:nowrap;
-    font-size:.78rem;color:var(--ink-soft);text-decoration:none;
-    background:var(--paper);border:1px solid var(--line-strong);border-radius:999px;
-    padding:.28em .8em .28em .35em;margin:0 0 12px;transition:border-color 140ms var(--ease);
-  }
-  .hd-chip:hover,.hd-chip:focus-visible{border-color:var(--ink-soft)}
+  .oneline{font-family:var(--serif);font-size:1.12rem;line-height:1.5;color:var(--ink-soft);
+    margin:34px 0 0;max-width:44ch}
 
-  /* ---------- the three-step diagram: three equal cells ---------- */
-  .dg{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 26px;color:var(--ink);
-    animation:enter 200ms var(--ease) both;animation-delay:150ms}
-  .dg-step{min-width:0;padding:0 0 2px}
-  .dg-pic{display:block;width:56px;height:52px;margin:0 0 12px}
-  .dg-lb{margin:0;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.15em;
-    text-transform:uppercase;color:var(--ink-soft);line-height:1.35}
-  .dg-sm{margin:4px 0 0;font-family:var(--sans);font-size:.78rem;line-height:1.4;color:var(--ink-mute)}
-  .dg-arrow{width:26px;height:12px;margin:10px auto;color:var(--ink-mute)}
-  @media (max-width:699px){
-    .dg-step{text-align:center;padding:0 0 6px}
-    .dg-pic{margin:0 auto 12px}
-    .dg-lb,.dg-sm{max-width:34ch;margin-left:auto;margin-right:auto}
-  }
-  .dg-arrow svg{display:block;width:100%;height:100%;transform:rotate(90deg)}
-  @media (min-width:700px){
-    .dg{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:0 18px;align-items:start}
-    .dg-arrow{align-self:start;margin:20px 0 0}
-    .dg-arrow svg{transform:none}
-  }
+  /* ---------- screen two: the nine tiles ---------- */
+  section{margin:0}
+  .s2{padding:44px 0 20px;border-top:1px solid var(--line)}
+  h2{font-family:var(--sans);font-size:1rem;letter-spacing:.15em;text-transform:uppercase;
+    font-weight:600;color:var(--ink);margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+    list-style:none;margin:0 0 24px;padding:0}
+  @media (max-width:420px){.tiles{gap:8px}}
+  .tiles a{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    min-height:70px;padding:12px 14px;text-decoration:none;color:inherit;
+    background:var(--paper-card);border:1px solid var(--line);border-radius:2px;
+    transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),border-color 150ms var(--ease)}
+  .tnum{font-family:var(--serif);font-size:1.8rem;line-height:1;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums}
+  .tdot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+  .d-quote{background:var(--green)}
+  .d-none{background:var(--amber)}
+  .d-held{background:var(--purple)}
+  .d-empty{background:var(--red)}
 
-  /* ---------- sections ---------- */
-  section{margin:0 0 68px;scroll-margin-top:20px}
-  section + section{border-top:1px solid var(--line);padding-top:28px}
-  h2{
-    font-family:var(--sans);font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;
-    color:var(--ink);margin:0 0 18px;font-weight:600;
-  }
-  h2 .ic{width:1.15em;height:1.15em;margin-right:.6em;vertical-align:-.18em;color:var(--ink-soft)}
-  .meta{font-size:.86rem;line-height:1.62;color:var(--ink-soft);margin:0 0 24px;max-width:72ch}
+  .detail{display:none}
+  .detail:target{display:block}
+  .detailwrap{min-height:1px}
+  .pick{margin:0;font-size:1rem;color:var(--ink-mute)}
+  body:has(.detail:target) .pick{display:none}
+  .card{border-top:1.5px solid var(--ink);padding:18px 0 0;scroll-margin-top:20px}
+  .chip{display:inline-flex;align-items:center;gap:.45em;font-size:1rem;font-weight:600;
+    letter-spacing:.09em;text-transform:uppercase;padding:.28em .6em;border-radius:2px;
+    border:1px solid transparent}
+  .chip .ic{width:1em;height:1em}
+  .b-quote{color:var(--green);background:var(--green-tint);border-color:rgba(44,98,66,.25)}
+  .b-none{color:var(--amber);background:var(--amber-tint);border-color:rgba(122,82,9,.25)}
+  .b-held{color:var(--purple);background:var(--purple-tint);border-color:rgba(79,58,122,.25)}
+  .b-empty{color:var(--red);background:var(--red-tint);border-color:rgba(156,43,23,.25)}
+  .dsrc{font-family:var(--serif);font-size:1.28rem;line-height:1.6;margin:14px 0 0;max-width:48ch}
+  .dsrc mark{background:var(--vermilion-wash);color:var(--ink);padding:0 .06em}
+  .dsum{font-size:1rem;line-height:1.55;color:var(--ink-soft);margin:10px 0 0;max-width:52ch}
 
-  a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--line-strong)}
-  a:hover{text-decoration-color:var(--ink-soft)}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-
-  /* ---------- the proposal column ---------- */
-  .cols{display:block}
-  @media (min-width:1024px){
-    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,432px);gap:46px;align-items:stretch}
-    .sticky{
-      position:sticky;top:14px;
-      max-height:calc(100vh - 28px);
-      max-height:calc(100dvh - 28px);
-      display:flex;flex-direction:column;gap:12px;
-    }
-    #text{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-    #claims{padding-bottom:min(45vh,380px)}
-  }
-  #text{
-    background:var(--paper-card);border:1px solid var(--line);border-radius:3px;
-    padding:28px 26px;font-family:var(--serif);font-size:1.02rem;line-height:1.8;
-  }
-  @media (max-width:560px){#text{padding:20px 18px;font-size:1rem;line-height:1.78}}
-  #text p{margin:0 0 1.15em}
-  #text p:last-child{margin-bottom:0}
-  .attr{
-    font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--ink-mute);
-    margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);
-  }
-
-  /* the quote that is lit right now, under the text, so the left column is never bare */
-  .lq{display:none;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-  .lq .lq-head{display:flex;gap:.55em;align-items:baseline;font-family:var(--sans);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
-  .lq .lq-head .n{font-family:var(--serif);font-size:1rem;letter-spacing:0;color:var(--vermilion)}
-  .lq p{margin:6px 0 0;font-family:var(--serif);font-style:italic;font-size:.9rem;line-height:1.6;color:var(--ink-soft)}
-
-  body:has(#q1:target) .lq[data-for="q1"],
-  body:has(#q2:target) .lq[data-for="q2"],
-  body:has(#q3:target) .lq[data-for="q3"],
-  body:has(#q4:target) .lq[data-for="q4"],
-  body:has(#q5:target) .lq[data-for="q5"],
-  body:has(#q6:target) .lq[data-for="q6"],
-  body:has(#q7:target) .lq[data-for="q7"],
-  body:has(#q8:target) .lq[data-for="q8"],
-  body:has(#q9:target) .lq[data-for="q9"]{display:block}
-
-  /* the bar over the proposal */
-  .selbar{
-    display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
-    font-size:.82rem;line-height:1.4;
-  }
-  @media (max-width:1023px){
-    .selbar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 16px}
-  }
-  @media (min-width:1024px){
-    .selbar{flex:0 0 auto;background:var(--paper-card);border:1px solid var(--line);border-radius:3px;padding:9px 12px}
-  }
-  .selnow{display:none;margin:0;min-width:0;color:var(--ink-soft)}
-  .selnow .lead{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin-right:8px}
-  .selnow .now{
-    display:none;background:var(--paper);border:1px solid var(--line-strong);border-radius:2px;
-    padding:2px 8px;font-weight:600;font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--ink);
-    white-space:nowrap;
-  }
-  .selnow .now .ic{margin-right:.15em}
-  .selnow .clear{margin-left:10px;font-size:.78rem;color:var(--ink-soft)}
-  body[data-sel] .selnow{display:block}
-  .jump{font-size:.82rem;white-space:nowrap;color:var(--ink-soft)}
-  .jump .wide{display:none}
-  @media (min-width:1024px){.jump .wide{display:inline}.jump .narrow{display:none}}
-
-  /* ---------- the nine claims, numbered down the left margin ---------- */
-  .claims-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
-  .hint{font-size:.86rem;line-height:1.55;color:var(--ink-mute);margin:0 0 22px;max-width:56ch}
-  ol.claims{list-style:none;margin:0;padding:0}
-  ol.claims > li{border-top:1px solid var(--line)}
-  ol.claims > li:last-child{border-bottom:1px solid var(--line)}
-  a.claim{
-    position:relative;display:grid;grid-template-columns:2.2rem minmax(0,1fr);column-gap:1.15rem;
-    padding:18px 6px 18px 0;text-decoration:none;color:inherit;
-    transition:background-color 160ms var(--ease),transform 160ms var(--ease),box-shadow 160ms var(--ease);
-  }
-  a.claim::before{
-    content:"";position:absolute;left:2.2rem;top:0;bottom:0;width:1px;background:var(--line-strong);
-  }
-  a.claim::after{
-    content:"";position:absolute;left:2.2rem;top:10px;bottom:10px;width:2px;background:var(--vermilion);
-    transform:scaleY(0);transform-origin:top;transition:transform 180ms var(--ease);
-  }
-  a.claim > *:not(.num){grid-column:2}
-  .num{
-    grid-row:1;font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--ink-soft);
-    font-variant-numeric:tabular-nums;text-align:right;padding-right:.62rem;padding-top:.1rem;
-    transition:color 160ms var(--ease);
-  }
-  .claim-top{display:flex;flex-wrap:wrap;gap:.45em;align-items:baseline;margin:0 0 .5rem}
-  .claim p{margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.55;color:var(--ink)}
-  .claim .excerpt{
-    margin-top:.55rem;font-family:var(--serif);font-style:italic;font-size:.9rem;line-height:1.6;
-    color:var(--ink-soft);border-left:2px solid var(--line-strong);padding-left:.85rem;
-  }
-  .claim .note{
-    margin-top:.55rem;font-family:var(--sans);font-size:.84rem;line-height:1.55;
-    color:var(--ink-soft);max-width:62ch;
-  }
-  a.claim:hover{background:var(--paper-card)}
-  a.claim.active{background:var(--paper-card);transform:translateY(-2px);box-shadow:0 6px 16px -10px rgba(25,23,19,.5)}
-  a.claim.active .num,a.claim:hover .num{color:var(--ink)}
-  a.claim.active .num{color:var(--vermilion)}
-  a.claim.active::after{transform:scaleY(1)}
-
-  .blocked-box{
-    margin-top:.75rem;background:var(--purple-tint);border-left:2px solid var(--purple);
-    padding:.7rem 0 .7rem .95rem;
-  }
-  .blocked-box .lbl{
-    font-family:var(--sans);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--purple);font-weight:600;
-  }
-  .blocked-box p{
-    margin:.35rem 0 0;font-family:var(--sans);font-size:.86rem;line-height:1.6;color:var(--ink);
-  }
-
-  /* status colours, used the same way in the badge, the legend and the chip */
-  .ic{width:1em;height:1em;flex:0 0 auto;display:inline-block;vertical-align:-.12em}
-  .badge{
-    display:inline-flex;align-items:center;gap:.4em;
-    font-family:var(--sans);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;
-    font-weight:600;padding:.3em .55em;border-radius:2px;border:1px solid transparent;line-height:1.1;
-    white-space:nowrap;flex:0 0 auto;max-width:100%;
-  }
-  .b-quote{color:var(--green);background:var(--green-tint);border-color:rgba(44,98,66,.22)}
-  .b-none{color:var(--amber);background:var(--amber-tint);border-color:rgba(122,82,9,.22)}
-  .b-held{color:var(--purple);background:var(--purple-tint);border-color:rgba(79,58,122,.22)}
-  .b-empty{color:var(--red);background:var(--red-tint);border-color:rgba(156,43,23,.22)}
-  .b-flag{color:var(--ink-soft);background:transparent;border:1px dashed var(--line-strong)}
-
-  .legend{
-    margin:0 0 26px;padding:16px 18px;background:var(--paper-card);
-    border:1px solid var(--line);border-radius:3px;
-    font-size:.84rem;line-height:1.55;color:var(--ink-soft);display:grid;gap:.5rem;
-  }
-  .legend .row{display:block;margin:0}
-  .legend .badge{margin-right:.5em}
-
-  /* ---------- the two versions, with the note in the margin ---------- */
-  .dissent{display:block}
-  @media (min-width:1024px){
-    .dissent{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:0 42px;align-items:start}
-    .dissent .not-merged{margin:0;border-left:1px solid var(--line-strong);padding:2px 0 2px 20px;position:sticky;top:24px}
-  }
-  .dissent-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  @media (min-width:700px){.dissent-grid{grid-template-columns:1fr 1fr}}
-  .side{background:var(--paper-card);padding:22px 24px}
-  .side h3{
-    margin:0 0 12px;font-family:var(--sans);font-size:.66rem;letter-spacing:.15em;
-    text-transform:uppercase;color:var(--ink-mute);font-weight:600;
-  }
-  .side .big{font-family:var(--serif);font-size:2.7rem;line-height:1;margin:0 0 12px;font-variant-numeric:tabular-nums}
-  .side p{margin:0 0 14px;font-size:.9rem;line-height:1.55;color:var(--ink-soft)}
-  .side blockquote{
-    margin:0;font-family:var(--serif);font-style:italic;font-size:.9rem;line-height:1.65;
-    color:var(--ink-soft);border-left:2px solid var(--line-strong);padding-left:.85rem;
-  }
-  .not-merged{
-    margin:18px 0 0;font-size:.88rem;line-height:1.6;color:var(--ink-soft);
-    border-left:2px solid var(--ink-mute);padding-left:.95rem;max-width:70ch;
-  }
-
-  /* ---------- the ledger, drawn as a register ---------- */
-  @media (min-width:641px){
-    table.ledger{table-layout:fixed}
-    table.ledger th:nth-child(1),table.ledger td:nth-child(1){width:33%}
-    table.ledger th:nth-child(2),table.ledger td:nth-child(2){width:13%}
-    table.ledger th:nth-child(3),table.ledger td:nth-child(3){width:38%}
-    table.ledger th:nth-child(4),table.ledger td:nth-child(4){width:16%}
-    table.ledger th:last-child,table.ledger td:last-child{text-align:right}
-  }
-  table.ledger{
-    width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.9rem;
-    border-top:1.5px solid var(--ink-soft);
-  }
-  table.ledger th,table.ledger td{text-align:left;padding:.72rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
-  table.ledger th{
-    font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-mute);
-    font-weight:600;padding-top:.55rem;padding-bottom:.55rem;
-  }
-  table.ledger td{font-variant-numeric:tabular-nums;line-height:1.5}
-  table.ledger td:first-child{font-family:var(--serif);font-size:.95rem}
-  table.ledger tbody tr:last-child td{border-bottom:1.5px solid var(--ink-soft)}
-  table.ledger th:last-child,table.ledger td:last-child{white-space:nowrap}
+  /* ---------- screen three: the register ---------- */
+  .s3{padding:44px 0 0;border-top:1px solid var(--line);margin-top:40px}
+  table.ledger{width:100%;border-collapse:collapse;font-size:1rem;table-layout:fixed}
+  table.ledger th{font-size:1rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    text-align:left;color:var(--ink-mute);padding:0 14px 10px 0;border-bottom:1.5px solid var(--ink)}
+  table.ledger td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.ledger th:last-child,table.ledger td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+  table.ledger col.c1{width:33%}table.ledger col.c2{width:13%}
+  table.ledger col.c3{width:38%}table.ledger col.c4{width:16%}
+  table.ledger td:first-child{font-family:var(--serif);font-size:1.05rem}
   @media (max-width:640px){
-    table.ledger{border-top:1.5px solid var(--ink-soft)}
+    table.ledger,table.ledger tbody,table.ledger tr,table.ledger td{display:block;width:auto}
     table.ledger thead{display:none}
-    table.ledger,table.ledger tbody,table.ledger tr,table.ledger td{display:block;width:100%}
-    table.ledger tr{border-bottom:1px solid var(--line);padding:.5rem 0}
-    table.ledger tr:last-child{border-bottom:1.5px solid var(--ink-soft)}
-    table.ledger td{border:0;padding:.3rem 0}
+    table.ledger tr{border-bottom:1px solid var(--line);padding:14px 0}
+    table.ledger td{border:0;padding:2px 0;text-align:left!important;white-space:normal}
+    table.ledger td::before{content:attr(data-label);display:block;font-size:1rem;
+      letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:2px}
     table.ledger td:last-child{white-space:normal}
-    table.ledger td::before{
-      content:attr(data-label);display:block;font-size:.6rem;letter-spacing:.14em;
-      text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin-bottom:.1rem;
-    }
   }
+  .firm{font-family:var(--serif);font-size:1.22rem;line-height:1.5;margin:36px 0 0;max-width:46ch}
+  footer{margin:34px 0 0;padding:18px 0 0;border-top:1px solid var(--line-strong)}
+  .small{margin:0;font-size:1rem;color:var(--ink-mute)}
 
-  footer{border-top:1.5px solid var(--ink-soft);padding-top:26px;font-size:.9rem;line-height:1.62;color:var(--ink-soft)}
-  footer p{margin:0 0 .9em;max-width:74ch}
-  .small{font-size:.8rem;color:var(--ink-mute)}
-
-  /* ---------- the selected sentence ---------- */
-  /* The wash is painted as a gradient that grows from the left edge, so the
-     highlight sweeps in rather than switching on. Pure CSS, so it works with
-     JavaScript off; the state itself still comes from :target. */
-  #text [data-q],.hd-lit{
-    background-image:linear-gradient(var(--vermilion-wash),var(--vermilion-wash));
-    background-repeat:no-repeat;background-position:left center;background-size:0% 100%;
-    border-radius:2px;padding:1px 0;
-    transition:background-size 180ms var(--ease),box-shadow 180ms var(--ease);
-  }
-  .hd-lit{padding:1px 2px}
-  #text [data-q].hl,
-  #text [data-q]:target,
-  .hero-demo:has(.hd-chip:hover) .hd-lit,
-  .hero-demo:has(.hd-chip:focus-visible) .hd-lit,
-  .hd-lit:target{background-size:100% 100%}
-
-  /* the same state without :has(), mirrored from the URL fragment */
-  body:has(#q1:target) .claim[href="#q1"],body:has(#q2:target) .claim[href="#q2"],
-  body:has(#q3:target) .claim[href="#q3"],body:has(#q4:target) .claim[href="#q4"],
-  body:has(#q5:target) .claim[href="#q5"],body:has(#q6:target) .claim[href="#q6"],
-  body:has(#q7:target) .claim[href="#q7"],body:has(#q8:target) .claim[href="#q8"],
-  body:has(#q9:target) .claim[href="#q9"]{
-    background:var(--paper-card);transform:translateY(-2px);box-shadow:0 6px 16px -10px rgba(25,23,19,.5);
-  }
-  body:has(#q1:target) .claim[href="#q1"] .num,body:has(#q2:target) .claim[href="#q2"] .num,
-  body:has(#q3:target) .claim[href="#q3"] .num,body:has(#q4:target) .claim[href="#q4"] .num,
-  body:has(#q5:target) .claim[href="#q5"] .num,body:has(#q6:target) .claim[href="#q6"] .num,
-  body:has(#q7:target) .claim[href="#q7"] .num,body:has(#q8:target) .claim[href="#q8"] .num,
-  body:has(#q9:target) .claim[href="#q9"] .num{color:var(--vermilion)}
-  body:has(#q1:target) .claim[href="#q1"]::after,body:has(#q2:target) .claim[href="#q2"]::after,
-  body:has(#q3:target) .claim[href="#q3"]::after,body:has(#q4:target) .claim[href="#q4"]::after,
-  body:has(#q5:target) .claim[href="#q5"]::after,body:has(#q6:target) .claim[href="#q6"]::after,
-  body:has(#q7:target) .claim[href="#q7"]::after,body:has(#q8:target) .claim[href="#q8"]::after,
-  body:has(#q9:target) .claim[href="#q9"]::after{transform:scaleY(1)}
-  body:has(#q1:target) .selnow,body:has(#q2:target) .selnow,body:has(#q3:target) .selnow,
-  body:has(#q4:target) .selnow,body:has(#q5:target) .selnow,body:has(#q6:target) .selnow,
-  body:has(#q7:target) .selnow,body:has(#q8:target) .selnow,body:has(#q9:target) .selnow{display:block}
-  body:has(#q1:target) .now[data-for="q1"],body:has(#q2:target) .now[data-for="q2"],
-  body:has(#q3:target) .now[data-for="q3"],body:has(#q4:target) .now[data-for="q4"],
-  body:has(#q5:target) .now[data-for="q5"],body:has(#q6:target) .now[data-for="q6"],
-  body:has(#q7:target) .now[data-for="q7"],body:has(#q8:target) .now[data-for="q8"],
-  body:has(#q9:target) .now[data-for="q9"]{display:inline-block}
-
-  #text [data-q]{scroll-margin-top:88px}
-  #claims{scroll-margin-top:16px}
-  @media (min-width:1024px){#text [data-q]{scroll-margin-top:18px}}
-
-  /* ---------- respect a request for less motion ---------- */
-  /* ---------- small screens: one column, and no text below 16px ---------- */
-  @media (max-width:1023px){
-    .kicker,.fig-label,.masthead-note,.fig-cap,.hd-chip,.lq .lq-head,.badge,.blocked-box .lbl,
-    .side h3,h2,.selnow .lead,.dg-lb,table.ledger th,table.ledger td::before{
-      font-size:1rem;letter-spacing:.07em;
-    }
-    .meta,.hint,.attr,.selbar,.jump,.selnow .now,.selnow .clear,.claim .note,.legend,.side p,
-    .not-merged,footer,.small,.lq p,.claim .excerpt,.hd-say,.opener,#text,.dg-sm{font-size:1.06rem}
-    .claim p{font-size:1.12rem}
-    .figures-note,.side blockquote,.dissent blockquote,blockquote,table.ledger,table.ledger td,table.ledger td:first-child{font-size:1.06rem}
-    .badge{white-space:normal}
-    .claim-top{flex-wrap:wrap;gap:8px}
-    .wordmark{font-size:1.1rem}
-    .selbar{gap:10px 14px}
-  }
-
-
-  /* ---------- the same state when the script sets it, without a real fragment ---------- */
-  a.claim.active{background:var(--paper-card);transform:translateY(-2px);box-shadow:0 6px 16px -10px rgba(25,23,19,.5)}
-  a.claim.active .num{color:var(--vermilion)}
-  a.claim.active::after{transform:scaleY(1)}
-  body[data-sel="q1"] .lq[data-for="q1"],
-  body[data-sel="q2"] .lq[data-for="q2"],
-  body[data-sel="q3"] .lq[data-for="q3"],
-  body[data-sel="q4"] .lq[data-for="q4"],
-  body[data-sel="q5"] .lq[data-for="q5"],
-  body[data-sel="q6"] .lq[data-for="q6"],
-  body[data-sel="q7"] .lq[data-for="q7"],
-  body[data-sel="q8"] .lq[data-for="q8"],
-  body[data-sel="q9"] .lq[data-for="q9"]{display:block}
-
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-      animation:none!important;
-      transition:background-color 120ms linear,color 120ms linear,background-size 0s linear,box-shadow 0s linear,transform 0s linear!important;
-    }
-    a.claim.active,body:has(#q1:target) .claim[href="#q1"],body:has(#q2:target) .claim[href="#q2"],
-    body:has(#q3:target) .claim[href="#q3"],body:has(#q4:target) .claim[href="#q4"],
-    body:has(#q5:target) .claim[href="#q5"],body:has(#q6:target) .claim[href="#q6"],
-    body:has(#q7:target) .claim[href="#q7"],body:has(#q8:target) .claim[href="#q8"],
-    body:has(#q9:target) .claim[href="#q9"]{transform:none}
-    a.claim::after,body:has(#q1:target) .claim[href="#q1"]::after,body:has(#q2:target) .claim[href="#q2"]::after,
-    body:has(#q3:target) .claim[href="#q3"]::after,body:has(#q4:target) .claim[href="#q4"]::after,
-    body:has(#q5:target) .claim[href="#q5"]::after,body:has(#q6:target) .claim[href="#q6"]::after,
-    body:has(#q7:target) .claim[href="#q7"]::after,body:has(#q8:target) .claim[href="#q8"]::after,
-    body:has(#q9:target) .claim[href="#q9"]::after{transition:none!important}
+    *{animation:none!important;transition:none!important}
   }
+
 </style>
 </head>
 <body>
 <div class="wrap">
+  <header class="top"><span class="wordmark">JejakSuara</span></header>
 
-  <header class="top">
-    <div class="masthead">
-      <span class="wordmark">JejakSuara</span>
-      <span class="masthead-note">One proposal, nine claims, one ledger</span>
-    </div>
-    <div class="hero">
-      <div class="hero-l">
-        <p class="kicker">Demonstration &middot; one proposal &middot; labels assigned by hand</p>
-        <h1>15,43% or 4,3: the same sentence in two languages of one proposal, and only one figure can be right.</h1>
-        <div class="figures">
-          <div class="fig">
-            <span class="fig-label">Indonesian and English versions</span>
-            <span class="fig-num">15,43%</span>
-            <span class="fig-cap">Attitude toward smoking, after the TEKO programme.</span>
-          </div>
-          <div class="fig">
-            <span class="fig-label">Balinese version</span>
-            <span class="fig-num">4,3</span>
-            <span class="fig-cap">The same attitude measure, in the same sentence.</span>
-          </div>
+  <main>
+  <section class="s1" aria-label="Satu kalimat, dua versi">
+    <div class="herowrap">
+      <div class="labels"><span>Versi Indonesia</span><span>Versi Bali</span></div>
+      <div class="stage" id="stage">
+        <div class="layers" id="layers">
+        <div class="layer " lang="id"><span class="tag">Versi Indonesia</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span><b class="fig">15,43%</b><span class="post">.</span></p></div>
+        <div class="layer ban" lang="ban"><span class="tag">Versi Bali</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span><b class="fig">4,3</b><span class="post"></span></p></div>
         </div>
-        <p class="figures-note">One sentence, two language versions: 15,43% and 4,3 cannot both be right, so they stand side by side, not averaged and not merged.</p>
-      </div>
-      <div class="hero-r">
-        <div class="hero-demo">
-          <a class="hd-chip" href="#hero-quote"><span>Claim 8</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></a>
-          <p class="hd-say" lang="id"><span class="hd-lit" id="hero-quote">program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</span></p>
-        </div>
-        <div class="dg" role="img" aria-label="How this page reads a proposal: a published proposal comes in, it is split into claims, and each claim points back to its own sentence."><div class="dg-step"><svg class="dg-pic" viewBox="0 0 56 52" aria-hidden="true" focusable="false"><rect x=".7" y=".7" width="54" height="50" rx="2" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 13h38M9 23h38M9 33h30M9 43h38" stroke="currentColor" stroke-width="1" opacity=".5"/></svg><p class="dg-lb">Proposal in</p><p class="dg-sm">one text, as published</p></div><div class="dg-arrow"><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M0 6h21" stroke="currentColor" stroke-width="1" opacity=".5"/><path d="M18.5 2.6L22.6 6l-4.1 3.4" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><div class="dg-step"><svg class="dg-pic" viewBox="0 0 56 52" aria-hidden="true" focusable="false"><rect x=".7" y=".7" width="54" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1"/><rect x=".7" y="19" width="54" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1"/><rect x=".7" y="37.3" width="54" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 7.7h38M8 26h38M8 44.3h26" stroke="currentColor" stroke-width="1" opacity=".45"/></svg><p class="dg-lb">Split into claims</p><p class="dg-sm">nine atomic claims</p></div><div class="dg-arrow"><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M0 6h21" stroke="currentColor" stroke-width="1" opacity=".5"/><path d="M18.5 2.6L22.6 6l-4.1 3.4" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><div class="dg-step"><svg class="dg-pic" viewBox="0 0 56 52" aria-hidden="true" focusable="false"><path d="M1 8h54M1 19h40M1 44h46" stroke="currentColor" stroke-width="1" opacity=".5"/><rect x="1" y="26" width="54" height="12" rx="1.4" fill="var(--vermilion-wash)"/><rect x="1" y="26" width="2" height="12" fill="var(--vermilion)"/></svg><p class="dg-lb">Each claim points back</p><p class="dg-sm">to its own sentence</p></div></div>
-        <p class="opener">This page splits one real Wikithon proposal into nine claims and ties each claim to the sentence it came from. It is not a pilot, not a product, and no language model is running behind it.</p>
+        <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Geser garis: kiri versi Indonesia, kanan versi Bali" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 persen"><span class="knob"><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M6 1 1.5 6 6 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1 1 5.5 6 1 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></div>
       </div>
     </div>
-  </header>
+    <p class="oneline">Satu kalimat, dua versi, dan hanya satu angka yang bisa benar.</p>
+  </section>
 
-  <section id="source" aria-labelledby="source-h">
-    <h2 id="source-h"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.2" y="1.6" width="7.6" height="8.8" rx=".8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 4h4M4 6h4M4 8h2.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>1. The proposal, as written</h2>
-    <p class="meta">A response to the Ngirangin Lanjaran Wikithon, in Indonesian, reproduced word for word. <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" target="_blank" rel="noopener noreferrer">Source page on the BASAibu wiki</a>. The author's name has been removed from this page and is not reproduced here.</p>
-
-    <div class="cols">
-      <div class="proposal">
-        <div class="sticky">
-          <div class="selbar">
-            <p class="selnow" aria-live="polite">
-              <span class="lead">Showing</span><span class="now" data-for="q1"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Claim 1 &middot; Quote present</span><span class="now" data-for="q2"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Claim 2 &middot; Held</span><span class="now" data-for="q3"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>Claim 3 &middot; No source</span><span class="now" data-for="q4"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>Claim 4 &middot; No source</span><span class="now" data-for="q5"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Claim 5 &middot; Quote present</span><span class="now" data-for="q6"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>Claim 6 &middot; No source</span><span class="now" data-for="q7"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>Claim 7 &middot; No source</span><span class="now" data-for="q8"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Claim 8 &middot; Quote present</span><span class="now" data-for="q9"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Claim 9 &middot; Empty</span><a class="clear" href="#text">Clear</a>
-            </p>
-            <a class="jump" href="#claims"><span class="wide">Back to the nine claims</span><span class="narrow">Jump to the nine claims &darr;</span></a>
-          </div>
-          <div id="text" lang="id">
-            <p>Tingginya jumlah perokok di Indonesia masih menjadi persoalan yang belum terselesaikan hingga saat ini. <span class="q" id="q1" data-q="q1">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif,</span><span class="q" id="q2" data-q="q2"> dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun</span>. <span class="q" id="q3" data-q="q3">Angka tersebut menunjukkan bahwa remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran.</span> <span class="q" id="q4" data-q="q4">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau.</span></p>
-            <p>Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan <span class="q" id="q5" data-q="q5">PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun</span>. Namun, <span class="q" id="q6" data-q="q6">efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya</span>. Di sisi lain, berbagai penelitian menunjukkan bahwa pendekatan edukatif juga memberikan dampak yang signifikan. <span class="q" id="q7" data-q="q7">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape</span>, sedangkan <span class="q" id="q8" data-q="q8">program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</span>. Oleh karena itu, <span class="q" id="q9" data-q="q9">upaya menekan angka perokok remaja sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</span></p>
-            <p class="attr">Text as published, with the author's name removed. Any highlight on this page is added by this demonstration, never by the wiki.</p>
-          </div>
-            <div class="lq" data-for="q1"><span class="lq-head"><span class="n">1</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></span><p lang="id">"…Indonesia memiliki sekitar 70 juta perokok aktif…"</p></div>
-            <div class="lq" data-for="q2"><span class="lq-head"><span class="n">2</span><span class="badge b-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Held</span></span><p lang="id">"…dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun."</p></div>
-            <div class="lq" data-for="q3"><span class="lq-head"><span class="n">3</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span><p lang="id">"…pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran."</p></div>
-            <div class="lq" data-for="q4"><span class="lq-head"><span class="n">4</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span><p lang="id">"…berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan…"</p></div>
-            <div class="lq" data-for="q5"><span class="lq-head"><span class="n">5</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></span><p lang="id">"…PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan…"</p></div>
-            <div class="lq" data-for="q6"><span class="lq-head"><span class="n">6</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span><p lang="id">"…konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya."</p></div>
-            <div class="lq" data-for="q7"><span class="lq-head"><span class="n">7</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span><p lang="id">"…Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja…"</p></div>
-            <div class="lq" data-for="q8"><span class="lq-head"><span class="n">8</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></span><p lang="id">"…meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka… sebesar 15,43%."</p></div>
-            <div class="lq" data-for="q9"><span class="lq-head"><span class="n">9</span><span class="badge b-empty"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Empty</span></span><p lang="id">"…sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan…"</p></div>
-        </div>
-      </div>
-
-      <div id="claims">
-        <div class="claims-head">
-          <h2 style="margin-bottom:0"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.4 3.2h7.2M2.4 6h7.2M2.4 8.8h7.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="1.1" cy="3.2" r=".6" fill="currentColor"/><circle cx="1.1" cy="6" r=".6" fill="currentColor"/><circle cx="1.1" cy="8.8" r=".6" fill="currentColor"/></svg>2. The nine claims</h2>
-        </div>
-        <p class="hint">Tap or click a claim. Its sentence lights up in the proposal, above on a phone, and the bar over the proposal shows that claim's number and status.</p>
-        <p class="legend">
-          <span class="row"><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span> the source is named in the sentence.</span>
-          <span class="row"><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span> no study, survey or dataset is named.</span>
-          <span class="row"><span class="badge b-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Held</span> cannot be judged until a source-language reviewer settles what it refers to.</span>
-          <span class="row"><span class="badge b-empty"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Empty</span> the text recommends something and cites nothing showing it works.</span>
-          <span class="row"><span class="badge b-flag"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.9 2.6v6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3.9 3h4.4L7.1 4.6l1.2 1.6H3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Flag</span> a note beside the status, not a status of its own.</span>
-        </p>
-
-        <ol class="claims">
-          <li>
-            <a class="claim" id="claim-q1" href="#q1">
-              <span class="claim-top"><span class="num">1</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></span>
-              <p>Indonesia had about 70 million active smokers, per the 2023 Indonesian Health Survey.</p>
-              <p class="excerpt">"…Indonesia memiliki sekitar 70 juta perokok aktif…"</p>
-              <p class="note">Source named in the text (SKI 2023). No link to the survey's own publication, so the number cannot be traced from this page alone.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q2" href="#q2">
-              <span class="claim-top"><span class="num">2</span><span class="badge b-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Held</span><span class="badge b-flag"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.9 2.6v6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3.9 3h4.4L7.1 4.6l1.2 1.6H3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Illustration</span></span>
-              <p>7.4%, read either as 7.4% of active smokers or as 7.4% of the 10-18 age group in the population. The sentence does not say which.</p>
-              <p class="excerpt">"…dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun."</p>
-              <div class="blocked-box">
-                <span class="lbl">Held by a language steward · illustration</span>
-                <p>Reason on record: "7,4% di antaranya" can be read as 7.4% of active smokers or 7.4% of that age group in the population, and the Balinese version of the same sentence does not settle it. The claim stays held until a reviewer of the source language resolves the referent. No steward has actually reviewed this proposal; this box shows what a held claim looks like.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q3" href="#q3">
-              <span class="claim-top"><span class="num">3</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span>
-              <p>Adolescents remain a group vulnerable to exposure, through their surroundings, their peers, and how easily cigarettes can be bought.</p>
-              <p class="excerpt">"…pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran."</p>
-              <p class="note">A causal claim with no study, survey or dataset attached to it.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q4" href="#q4">
-              <span class="claim-top"><span class="num">4</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span>
-              <p>Smoking threatens young people's health and may also raise the economic burden, through the cost of treating tobacco-related illness.</p>
-              <p class="excerpt">"…berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan…"</p>
-              <p class="note">No cost figure and no reference, so the size of that burden is not stated anywhere in the proposal.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q5" href="#q5">
-              <span class="claim-top"><span class="num">5</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></span>
-              <p>Government Regulation 28/2024 bans single-stick sales, restricts promotion and advertising, and bans sales to anyone under 21.</p>
-              <p class="excerpt">"…PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan…"</p>
-              <p class="note">The instrument is named, so a reader can check the regulation itself. The text does not cite an article or a date of enactment.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q6" href="#q6">
-              <span class="claim-top"><span class="num">6</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span>
-              <p>Whether the regulation works depends not only on the rule existing, but also on enforcement and on public compliance.</p>
-              <p class="excerpt">"…konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya."</p>
-              <p class="note">Reasonable, and still unsupported here: no enforcement data, no compliance study.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q7" href="#q7">
-              <span class="claim-top"><span class="num">7</span><span class="badge b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></span>
-              <p>Infographics on the harm of nicotine are judged able to improve how well adolescents understand the risks of smoking and vaping.</p>
-              <p class="excerpt">"…Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja…"</p>
-              <p class="note">"Dinilai mampu" is an assessment, not a result, and the studies behind it are never named: no author, no year, no effect size.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q8" href="#q8">
-              <span class="claim-top"><span class="num">8</span><span class="badge b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span><span class="badge b-flag"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.9 2.6v6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3.9 3h4.4L7.1 4.6l1.2 1.6H3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Conflicting versions</span></span>
-              <p>The TEKO programme raised participants' knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p>
-              <p class="excerpt">"…meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka… sebesar 15,43%."</p>
-              <p class="note">Two figures, no study cited. The attitude figure is also the claim in dispute between language versions, below.</p>
-            </a>
-          </li>
-          <li>
-            <a class="claim" id="claim-q9" href="#q9">
-              <span class="claim-top"><span class="num">9</span><span class="badge b-empty"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Empty</span></span>
-              <p>Adolescent smoking should be pushed down through a combination of firm policy, sustained education, and the involvement of families, schools and communities.</p>
-              <p class="excerpt">"…sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan…"</p>
-              <p class="note">"Sebaiknya dilakukan" is a recommendation, not a finding: the proposal cites nothing showing that the combination works. Marked empty, not agreed: an empty slot is not a yes.</p>
-            </a>
-          </li>
-        </ol>
-      </div>
+  <section class="s2" id="klaim" aria-labelledby="klaim-h">
+    <h2 id="klaim-h">Sembilan klaim</h2>
+    <ol class="tiles">
+      <li><a href="#c1" aria-label="Klaim 1, Quote present"><span class="tnum">1</span><span class="tdot d-quote"></span></a></li>
+      <li><a href="#c2" aria-label="Klaim 2, Held"><span class="tnum">2</span><span class="tdot d-held"></span></a></li>
+      <li><a href="#c3" aria-label="Klaim 3, No source"><span class="tnum">3</span><span class="tdot d-none"></span></a></li>
+      <li><a href="#c4" aria-label="Klaim 4, No source"><span class="tnum">4</span><span class="tdot d-none"></span></a></li>
+      <li><a href="#c5" aria-label="Klaim 5, Quote present"><span class="tnum">5</span><span class="tdot d-quote"></span></a></li>
+      <li><a href="#c6" aria-label="Klaim 6, No source"><span class="tnum">6</span><span class="tdot d-none"></span></a></li>
+      <li><a href="#c7" aria-label="Klaim 7, No source"><span class="tnum">7</span><span class="tdot d-none"></span></a></li>
+      <li><a href="#c8" aria-label="Klaim 8, Quote present"><span class="tnum">8</span><span class="tdot d-quote"></span></a></li>
+      <li><a href="#c9" aria-label="Klaim 9, Empty"><span class="tnum">9</span><span class="tdot d-empty"></span></a></li>
+    </ol>
+    <div class="detailwrap">
+      <p class="pick">Pilih satu petak untuk melihat kalimat sumbernya.</p>
+      <div class="detail" id="c1"><div class="card"><p class="dstatus"><span class="chip b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></p><p class="dsrc" lang="id"><mark>…Indonesia memiliki sekitar 70 juta perokok aktif…</mark></p><p class="dsum">Indonesia had about 70 million active smokers, per the 2023 Indonesian Health Survey.</p></div></div>
+      <div class="detail" id="c2"><div class="card"><p class="dstatus"><span class="chip b-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Held</span></p><p class="dsrc" lang="id"><mark>…dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun.</mark></p><p class="dsum">7.4%, read either as 7.4% of active smokers or as 7.4% of the 10-18 age group in the population. The sentence does not say which.</p></div></div>
+      <div class="detail" id="c3"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id"><mark>…pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran.</mark></p><p class="dsum">Adolescents remain a group vulnerable to exposure, through their surroundings, their peers, and how easily cigarettes can be bought.</p></div></div>
+      <div class="detail" id="c4"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id"><mark>…berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan…</mark></p><p class="dsum">Smoking threatens young people&#x27;s health and may also raise the economic burden, through the cost of treating tobacco-related illness.</p></div></div>
+      <div class="detail" id="c5"><div class="card"><p class="dstatus"><span class="chip b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></p><p class="dsrc" lang="id"><mark>…PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan…</mark></p><p class="dsum">Government Regulation 28/2024 bans single-stick sales, restricts promotion and advertising, and bans sales to anyone under 21.</p></div></div>
+      <div class="detail" id="c6"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id"><mark>…konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya.</mark></p><p class="dsum">Whether the regulation works depends not only on the rule existing, but also on enforcement and on public compliance.</p></div></div>
+      <div class="detail" id="c7"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id"><mark>…Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja…</mark></p><p class="dsum">Infographics on the harm of nicotine are judged able to improve how well adolescents understand the risks of smoking and vaping.</p></div></div>
+      <div class="detail" id="c8"><div class="card"><p class="dstatus"><span class="chip b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></p><p class="dsrc" lang="id"><mark>…meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka… sebesar 15,43%.</mark></p><p class="dsum">The TEKO programme raised participants&#x27; knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p></div></div>
+      <div class="detail" id="c9"><div class="card"><p class="dstatus"><span class="chip b-empty"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Empty</span></p><p class="dsrc" lang="id"><mark>…sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan…</mark></p><p class="dsum">Adolescent smoking should be pushed down through a combination of firm policy, sustained education, and the involvement of families, schools and communities.</p></div></div>
     </div>
   </section>
 
-  <section id="dissent" aria-labelledby="dissent-h">
-    <h2 id="dissent-h"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1.8v8.4" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.4 1.4"/><path d="M1.6 4.2h2.6M4.2 3.1v2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M10.4 7.8H7.8M7.8 6.7v2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>3. Two versions, one figure, kept apart</h2>
-    <p class="meta">The same proposal is published in Balinese, Indonesian and English on the source page. On one figure the Balinese text and the Indonesian text disagree. They are shown side by side, not averaged and not merged into one number.</p>
-    <div class="dissent">
-      <div class="dissent-grid">
-      <div class="side">
-        <h3>Indonesian and English versions</h3>
-        <p class="big">15,43%</p>
-        <p>Attitude toward smoking, after the TEKO programme.</p>
-        <blockquote lang="id">"…memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%."</blockquote>
-      </div>
-      <div class="side">
-        <h3>Balinese version</h3>
-        <p class="big">4,3</p>
-        <p>The same attitude measure, in the same sentence.</p>
-        <blockquote lang="ban">"…nincapang sikapnyane majeng ring ngroko antuk 4.3"</blockquote>
-      </div>
-    </div>
-      <p class="not-merged">Kept as a conflict: 15,43% and 4,3 cannot both describe the same result. Until a source-language reviewer settles which text is right, this page records both and reports neither as the number.</p>
-    </div>
-  </section>
-
-  <section id="ledger" aria-labelledby="ledger-h">
-    <h2 id="ledger-h"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="1.6" y="2.2" width="8.8" height="7.6" rx=".7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.6 4.6h8.8M5 4.6v5.2" stroke="currentColor" stroke-width="1.1"/></svg>4. Response ledger <span class="badge b-flag"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.9 2.6v6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3.9 3h4.4L7.1 4.6l1.2 1.6H3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Illustration, not real responses</span></h2>
-    <p class="meta">This is the shape a ledger would take: who holds a claim, what they answered, and when. Every row below is an illustration. No institution has been contacted about this proposal, and no institution has answered.</p>
+  <section class="s3" id="register" aria-labelledby="register-h">
+    <h2 id="register-h">Register</h2>
     <table class="ledger">
-      <thead>
-        <tr><th scope="col">Institution</th><th scope="col">Claim</th><th scope="col">Response status</th><th scope="col">Date</th></tr>
-      </thead>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+      <thead><tr><th scope="col">Institution</th><th scope="col">Claim</th><th scope="col">Response status</th><th scope="col">Date</th></tr></thead>
       <tbody>
-        <tr>
-          <td data-label="Institution">Language reviewer (illustration)</td>
-          <td data-label="Claim">Claim 2</td>
-          <td data-label="Response status">Held, referent unclear</td>
-          <td data-label="Date">Illustrative</td>
-        </tr>
-        <tr>
-          <td data-label="Institution">District health office (illustration)</td>
-          <td data-label="Claim">Claim 1</td>
-          <td data-label="Response status">No response</td>
-          <td data-label="Date">—</td>
-        </tr>
-        <tr>
-          <td data-label="Institution">Partner school (illustration)</td>
-          <td data-label="Claim">Claim 7</td>
-          <td data-label="Response status">Asked for the underlying study</td>
-          <td data-label="Date">—</td>
-        </tr>
-        <tr>
-          <td data-label="Institution">Programme office (illustration)</td>
-          <td data-label="Claim">Claim 8</td>
-          <td data-label="Response status">Figures disputed across language versions</td>
-          <td data-label="Date">—</td>
-        </tr>
+        <tr><td data-label="Institution">Language reviewer (illustration)</td><td data-label="Claim">Claim 2</td><td data-label="Response status">Held, referent unclear</td><td data-label="Date">Illustrative</td></tr>
+        <tr><td data-label="Institution">District health office (illustration)</td><td data-label="Claim">Claim 1</td><td data-label="Response status">No response</td><td data-label="Date">—</td></tr>
+        <tr><td data-label="Institution">Partner school (illustration)</td><td data-label="Claim">Claim 7</td><td data-label="Response status">Asked for the underlying study</td><td data-label="Date">—</td></tr>
+        <tr><td data-label="Institution">Programme office (illustration)</td><td data-label="Claim">Claim 8</td><td data-label="Response status">Figures disputed across language versions</td><td data-label="Date">—</td></tr>
       </tbody>
     </table>
+    <p class="firm">A demonstration on one proposal: not a pilot, not a service, and not evidence that the approach works at scale.</p>
+    <footer><p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p></footer>
   </section>
-
-  <footer>
-    <h2 style="margin-bottom:8px"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 1.9H2.4a.5.5 0 0 0-.5.5V4M8 1.9h1.6a.5.5 0 0 1 .5.5V4M4 10.1H2.4a.5.5 0 0 1-.5-.5V8M8 10.1h1.6a.5.5 0 0 0 .5-.5V8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>5. What this page is not</h2>
-    <p>This is a demonstration on a single proposal. It is not a pilot, not a service, and not evidence that the approach has been tested at scale.</p>
-    <p>The claims were split and labelled by hand to show the shape of the output this work aims for. There is no language model, no extraction pipeline and no automatic checking behind this page; every label, status and highlight was written by a person.</p>
-    <p>The response ledger and the steward hold are illustrations, marked as such, and involve no real institution and no real reviewer. The numbers shown are the ones the proposal itself states; none of them was verified independently, and the two conflicting figures are left in conflict on purpose.</p>
-    <p>The proposal author's name has been removed. The text is otherwise reproduced as published, under the source page linked above. Adding highlights does not change the text.</p>
-    <p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p>
-  </footer>
-
+  </main>
 </div>
 
 <script>
 (function(){
-  // Everything visible comes from the URL fragment and CSS :target.
-  // This only mirrors the fragment onto the claim card, for browsers without :has().
-  var cards = Array.prototype.slice.call(document.querySelectorAll('a.claim'));
-  var nows = Array.prototype.slice.call(document.querySelectorAll('.selnow .now'));
+  var stage = document.getElementById('stage');
+  var layers = document.getElementById('layers');
+  var grip = document.getElementById('grip');
+  if (!stage || !grip || !layers) return;
+  var a = layers.querySelector('.layer');
+  var b = layers.querySelector('.layer.ban');
+  if (!a || !b) return;
 
-  function sync(){
-    var key = (location.hash || '').replace('#','').trim();
-    var lit = null;
-    Array.prototype.forEach.call(document.querySelectorAll('#text [data-q]'), function(el){
-      var on = el.getAttribute('data-q') === key;
-      el.classList.toggle('hl', on);
-      if (on) lit = el;
-    });
-    cards.forEach(function(c){
-      var on = c.getAttribute('href') === '#' + key;
-      c.classList.toggle('active', on);
-      if (on) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current');
-    });
-    document.body.classList.toggle('has-selection', !!lit);
-    if (lit) document.body.setAttribute('data-sel', key);
-    else document.body.removeAttribute('data-sel');
-    nows.forEach(function(el){
-      el.style.display = (lit && el.getAttribute('data-for') === key) ? 'inline-block' : '';
-    });
+  // equalise the text above the figure so the two figures sit at the same x and y
+  function align(){
+    var pa = a.querySelector('.pre'), pb = b.querySelector('.pre');
+    pa.style.minHeight = ''; pb.style.minHeight = '';
+    var h = Math.max(pa.getBoundingClientRect().height, pb.getBoundingClientRect().height);
+    pa.style.minHeight = h + 'px'; pb.style.minHeight = h + 'px';
   }
+  align();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  window.addEventListener('resize', align);
 
-  // A claim click sets the fragment without the browser's scroll-to-anchor, which
-  // would push the pinned proposal column off screen. :target still follows the URL,
-  // so the sentence lights up exactly as it does with the script off.
-  function select(href){
-    var id = href.replace('#','');
-    if (history.pushState) history.pushState(null, '', '#' + id);
-    else location.hash = id;
-    var target = document.getElementById(id);
-    if (target && window.matchMedia('(min-width:1024px)').matches){
-      var box = document.getElementById('text');
-      var top = target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-      box.scrollTop = Math.max(0, top - 16);
-    }
-    sync();
+  var x = 50;
+  function set(v, announce){
+    x = Math.max(0, Math.min(100, v));
+    stage.style.setProperty('--x', x + '%');
+    grip.setAttribute('aria-valuenow', Math.round(x));
+    grip.setAttribute('aria-valuetext', Math.round(x) + ' persen');
   }
-  var wide = window.matchMedia('(min-width:1024px)');
-  cards.forEach(function(c){
-    c.addEventListener('click', function(ev){
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
-      // On a phone the page scrolls to the sentence as usual; only the pinned
-      // desktop column needs the click taken over.
-      if (!wide.matches) return;
-      ev.preventDefault();
-      select(c.getAttribute('href'));
-    });
+  set(50);
+
+  var dragging = false;
+  function fromEvent(ev){
+    var r = stage.getBoundingClientRect();
+    set(((ev.clientX - r.left) / r.width) * 100);
+  }
+  stage.addEventListener('pointerdown', function(ev){
+    dragging = true; stage.setPointerCapture(ev.pointerId); fromEvent(ev); ev.preventDefault();
   });
-  var clear = document.querySelector('.selnow .clear');
-  if (clear){
-    clear.addEventListener('click', function(ev){
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
-      ev.preventDefault();
-      if (history.pushState) history.pushState(null, '', location.pathname + location.search);
-      sync();
-    });
+  stage.addEventListener('pointermove', function(ev){ if (dragging) fromEvent(ev); });
+  ['pointerup','pointercancel'].forEach(function(t){
+    stage.addEventListener(t, function(ev){ dragging = false; try{stage.releasePointerCapture(ev.pointerId);}catch(e){} });
+  });
+  grip.addEventListener('keydown', function(ev){
+    var k = ev.key;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') { set(x - 2); ev.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'ArrowUp') { set(x + 2); ev.preventDefault(); }
+    else if (k === 'Home') { set(0); ev.preventDefault(); }
+    else if (k === 'End') { set(100); ev.preventDefault(); }
+  });
+
+  // one small move on arrival, to show the line can be dragged
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var t0 = null, dur = 900;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 2);
+      set(50 + 7 * Math.sin(Math.PI * e));
+      if (p < 1) requestAnimationFrame(step);
+      else set(50);
+    }
+    requestAnimationFrame(step);
   }
-  window.addEventListener('hashchange', sync);
-  window.addEventListener('popstate', sync);
-  sync();
 })();
 </script>
 </body>
