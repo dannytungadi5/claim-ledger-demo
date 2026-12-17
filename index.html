@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One proposal, nine claims, one ledger</title>
-<meta name="description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty.">
+<meta name="description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty, with any caveat flagged beside it.">
 <link rel="canonical" href="https://claim-ledger-demo.pages.dev/">
 <meta name="theme-color" content="#fbfaf7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Claim ledger demo">
 <meta property="og:url" content="https://claim-ledger-demo.pages.dev/">
 <meta property="og:title" content="One proposal, nine claims, one ledger">
-<meta property="og:description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty.">
+<meta property="og:description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty, with any caveat flagged beside it.">
 <meta property="og:image" content="https://claim-ledger-demo.pages.dev/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Title card: one proposal split into nine numbered claims, each marked quote present, no source, held, or empty.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One proposal, nine claims, one ledger">
-<meta name="twitter:description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty.">
+<meta name="twitter:description" content="One published proposal split into nine claims. Each claim keeps its original sentence, an English gloss and a status: quote present, no source, held, or empty, with any caveat flagged beside it.">
 <meta name="twitter:image" content="https://claim-ledger-demo.pages.dev/og.png">
 <meta name="twitter:image:alt" content="Title card: one proposal split into nine numbered claims, each marked quote present, no source, held, or empty.">
 <style>
@@ -63,8 +63,19 @@
 
   .cols{display:block}
   @media (min-width:900px){
-    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:34px;align-items:start}
-    .sticky{position:sticky;top:16px}
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:34px;align-items:stretch}
+    /* The proposal column keeps its own height and its own scroll, so the end of a
+       long sentence, the attribution and the way back stay reachable on a short screen.
+       The wrapper stretches to the row height, which gives the sticky column room to travel. */
+    .sticky{
+      position:sticky;top:12px;
+      max-height:calc(100vh - 24px);
+      max-height:calc(100dvh - 24px);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    #text{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+    /* Room at the end of the list, so the pinned column is still pinned when the last card is read. */
+    #claims{padding-bottom:110px}
   }
 
   #text{
@@ -110,7 +121,15 @@
   .b-quote{color:var(--quote)}
   .b-none{color:var(--none)}
   .b-empty{color:var(--empty);border-style:dashed}
-  .b-illus{color:var(--blocked);border-style:dotted}
+  .b-held{color:var(--blocked)}
+  .b-flag{color:var(--blocked);border-style:dotted}
+  .legend{
+    margin:0 0 14px;font-size:.84rem;color:#3d3a34;
+    border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--card);
+  }
+  .legend .row{display:block;margin:0 0 5px}
+  .legend .row:last-child{margin-bottom:0}
+  .legend .badge{margin-right:3px}
   .claim p{margin:0;font-size:.95rem}
   .claim .excerpt{
     margin-top:7px;font-size:.85rem;color:var(--muted);
@@ -158,8 +177,9 @@
   footer p{margin:0 0 .8em}
   .small{font-size:.82rem;color:var(--muted)}
   /* A claim selected through the URL fragment. Pure CSS, so it works with JavaScript off. */
-  #text [data-q]{scroll-margin-top:30px}
+  #text [data-q]{scroll-margin-top:64px}
   #claims{scroll-margin-top:16px}
+  @media (min-width:900px){#text [data-q]{scroll-margin-top:18px}}
   #text [data-q]:target{
     background:var(--hl);
     box-shadow:0 0 0 2px var(--hl), 0 0 0 4px rgba(224,178,60,.28);
@@ -176,9 +196,36 @@
   body:has(#q9:target) .claim[href="#q9"]{
     border-color:var(--hl-edge);box-shadow:0 0 0 2px rgba(224,178,60,.35);
   }
-  .backlink{display:none;margin:10px 0 0;font-size:.86rem}
-  #text:has([data-q]:target) ~ .backlink, body.has-selection .backlink{display:block}
-  .backlink .sep{color:#b9b2a2;margin:0 6px}
+  /* The bar over the proposal: which claim is lit, its number and status, and the way back. */
+  .selbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;font-size:.86rem}
+  @media (max-width:899px){
+    .selbar{
+      position:sticky;top:0;z-index:5;background:var(--paper);
+      border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 12px;
+    }
+  }
+  @media (min-width:900px){
+    .selbar{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  }
+  .selnow{display:none;margin:0;min-width:0}
+  .selnow .lead{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:6px}
+  .selnow .now{
+    display:none;background:var(--hl);border:1px solid var(--hl-edge);border-radius:999px;
+    padding:1px 9px;font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums;
+  }
+  .selnow .clear{margin-left:8px;font-size:.8rem}
+  body[data-sel] .selnow{display:block}
+  body:has(#q1:target) .selnow,body:has(#q2:target) .selnow,body:has(#q3:target) .selnow,
+  body:has(#q4:target) .selnow,body:has(#q5:target) .selnow,body:has(#q6:target) .selnow,
+  body:has(#q7:target) .selnow,body:has(#q8:target) .selnow,body:has(#q9:target) .selnow{display:block}
+  body:has(#q1:target) .now[data-for="q1"],body:has(#q2:target) .now[data-for="q2"],
+  body:has(#q3:target) .now[data-for="q3"],body:has(#q4:target) .now[data-for="q4"],
+  body:has(#q5:target) .now[data-for="q5"],body:has(#q6:target) .now[data-for="q6"],
+  body:has(#q7:target) .now[data-for="q7"],body:has(#q8:target) .now[data-for="q8"],
+  body:has(#q9:target) .now[data-for="q9"]{display:inline-block}
+  .jump{font-size:.86rem;white-space:nowrap}
+  .jump .wide{display:none}
+  @media (min-width:900px){.jump .wide{display:inline}.jump .narrow{display:none}}
 </style>
 </head>
 <body>
@@ -195,20 +242,34 @@
     <p class="meta">A response to the Ngirangin Lanjaran Wikithon, in Indonesian, reproduced word for word. <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" target="_blank" rel="noopener noreferrer">Source page on the BASAibu wiki</a>. The author's name has been removed from this page and is not reproduced here.</p>
 
     <div class="cols">
-      <div class="sticky">
-        <div id="text" lang="id">
-          <p>Tingginya jumlah perokok di Indonesia masih menjadi persoalan yang belum terselesaikan hingga saat ini. <span class="q" id="q1" data-q="q1">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif,</span><span class="q" id="q2" data-q="q2"> dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun</span>. <span class="q" id="q3" data-q="q3">Angka tersebut menunjukkan bahwa remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran.</span> <span class="q" id="q4" data-q="q4">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau.</span></p>
-          <p>Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan <span class="q" id="q5" data-q="q5">PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun</span>. Namun, <span class="q" id="q6" data-q="q6">efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya</span>. Di sisi lain, berbagai penelitian menunjukkan bahwa pendekatan edukatif juga memberikan dampak yang signifikan. <span class="q" id="q7" data-q="q7">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape</span>, sedangkan <span class="q" id="q8" data-q="q8">program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</span>. Oleh karena itu, <span class="q" id="q9" data-q="q9">upaya menekan angka perokok remaja sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</span></p>
-          <p class="attr">Text as published, with the author's name removed. Any highlight on this page is added by this demonstration, never by the wiki.</p>
+      <div class="proposal">
+        <div class="sticky">
+          <div class="selbar">
+            <p class="selnow" aria-live="polite">
+              <span class="lead">Showing</span><span class="now" data-for="q1">Claim 1 &middot; Quote present</span><span class="now" data-for="q2">Claim 2 &middot; Held</span><span class="now" data-for="q3">Claim 3 &middot; No source</span><span class="now" data-for="q4">Claim 4 &middot; No source</span><span class="now" data-for="q5">Claim 5 &middot; Quote present</span><span class="now" data-for="q6">Claim 6 &middot; No source</span><span class="now" data-for="q7">Claim 7 &middot; No source</span><span class="now" data-for="q8">Claim 8 &middot; Quote present</span><span class="now" data-for="q9">Claim 9 &middot; Empty</span><a class="clear" href="#text">Clear</a>
+            </p>
+            <a class="jump" href="#claims"><span class="wide">Back to the nine claims</span><span class="narrow">Jump to the nine claims &darr;</span></a>
+          </div>
+          <div id="text" lang="id">
+            <p>Tingginya jumlah perokok di Indonesia masih menjadi persoalan yang belum terselesaikan hingga saat ini. <span class="q" id="q1" data-q="q1">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif,</span><span class="q" id="q2" data-q="q2"> dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun</span>. <span class="q" id="q3" data-q="q3">Angka tersebut menunjukkan bahwa remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran.</span> <span class="q" id="q4" data-q="q4">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau.</span></p>
+            <p>Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan <span class="q" id="q5" data-q="q5">PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun</span>. Namun, <span class="q" id="q6" data-q="q6">efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya</span>. Di sisi lain, berbagai penelitian menunjukkan bahwa pendekatan edukatif juga memberikan dampak yang signifikan. <span class="q" id="q7" data-q="q7">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape</span>, sedangkan <span class="q" id="q8" data-q="q8">program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</span>. Oleh karena itu, <span class="q" id="q9" data-q="q9">upaya menekan angka perokok remaja sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</span></p>
+            <p class="attr">Text as published, with the author's name removed. Any highlight on this page is added by this demonstration, never by the wiki.</p>
+          </div>
         </div>
-        <p class="backlink"><a href="#claims">Back to the nine claims</a><span class="sep">·</span><a href="#text">Clear the highlight</a></p>
       </div>
 
       <div id="claims">
         <div class="claims-head">
           <h2 style="margin-bottom:0">2. The nine claims</h2>
         </div>
-        <p class="hint">Tap or click a claim. Its sentence lights up in the proposal on the left, or above on a phone.</p>
+        <p class="hint">Tap or click a claim. Its sentence lights up in the proposal, above on a phone, and the bar over the proposal shows that claim's number and status.</p>
+        <p class="legend">
+          <span class="row"><span class="badge b-quote">Quote present</span> the source is named in the sentence.</span>
+          <span class="row"><span class="badge b-none">No source</span> no study, survey or dataset is named.</span>
+          <span class="row"><span class="badge b-held">Held</span> cannot be judged until a source-language reviewer settles what it refers to.</span>
+          <span class="row"><span class="badge b-empty">Empty</span> the text recommends something and cites nothing showing it works.</span>
+          <span class="row"><span class="badge b-flag">Flag</span> a note beside the status, not a status of its own.</span>
+        </p>
 
         <ol class="claims">
           <li>
@@ -221,8 +282,8 @@
           </li>
           <li>
             <a class="claim" id="claim-q2" href="#q2">
-              <span class="claim-top"><span class="num">2</span><span class="badge b-quote">Quote present</span><span class="badge b-illus">Blocked, illustration</span></span>
-              <p>7.4% of those smokers are aged 10 to 18.</p>
+              <span class="claim-top"><span class="num">2</span><span class="badge b-held">Held</span><span class="badge b-flag">Illustration</span></span>
+              <p>7.4%, read either as 7.4% of active smokers or as 7.4% of the 10-18 age group in the population. The sentence does not say which.</p>
               <p class="excerpt">"…dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun."</p>
               <div class="blocked-box">
                 <span class="lbl">Held by a language steward · illustration</span>
@@ -233,7 +294,7 @@
           <li>
             <a class="claim" id="claim-q3" href="#q3">
               <span class="claim-top"><span class="num">3</span><span class="badge b-none">No source</span></span>
-              <p>Adolescents stay exposed through their surroundings, their peers, and how easily cigarettes are bought.</p>
+              <p>Adolescents remain a group vulnerable to exposure, through their surroundings, their peers, and how easily cigarettes can be bought.</p>
               <p class="excerpt">"…pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran."</p>
               <p class="note">A causal claim with no study, survey or dataset attached to it.</p>
             </a>
@@ -241,7 +302,7 @@
           <li>
             <a class="claim" id="claim-q4" href="#q4">
               <span class="claim-top"><span class="num">4</span><span class="badge b-none">No source</span></span>
-              <p>Smoking also raises the economic burden through the cost of treating tobacco-related illness.</p>
+              <p>Smoking threatens young people's health and may also raise the economic burden, through the cost of treating tobacco-related illness.</p>
               <p class="excerpt">"…berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan…"</p>
               <p class="note">No cost figure and no reference, so the size of that burden is not stated anywhere in the proposal.</p>
             </a>
@@ -265,14 +326,14 @@
           <li>
             <a class="claim" id="claim-q7" href="#q7">
               <span class="claim-top"><span class="num">7</span><span class="badge b-none">No source</span></span>
-              <p>Infographics on the harm of nicotine improve how well adolescents understand the risks of smoking and vaping.</p>
+              <p>Infographics on the harm of nicotine are judged able to improve how well adolescents understand the risks of smoking and vaping.</p>
               <p class="excerpt">"…Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja…"</p>
-              <p class="note">"Dinilai mampu" points at studies that are never named. No author, year or effect size.</p>
+              <p class="note">"Dinilai mampu" is an assessment, not a result, and the studies behind it are never named: no author, no year, no effect size.</p>
             </a>
           </li>
           <li>
             <a class="claim" id="claim-q8" href="#q8">
-              <span class="claim-top"><span class="num">8</span><span class="badge b-quote">Quote present</span><span class="badge b-illus">Conflicting versions</span></span>
+              <span class="claim-top"><span class="num">8</span><span class="badge b-quote">Quote present</span><span class="badge b-flag">Conflicting versions</span></span>
               <p>The TEKO programme raised participants' knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p>
               <p class="excerpt">"…meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka… sebesar 15,43%."</p>
               <p class="note">Two figures, no study cited. The attitude figure is also the claim in dispute between language versions, below.</p>
@@ -281,9 +342,9 @@
           <li>
             <a class="claim" id="claim-q9" href="#q9">
               <span class="claim-top"><span class="num">9</span><span class="badge b-empty">Empty</span></span>
-              <p>Combining firm policy, sustained education and family, school and community involvement lowers adolescent smoking.</p>
+              <p>Adolescent smoking should be pushed down through a combination of firm policy, sustained education, and the involvement of families, schools and communities.</p>
               <p class="excerpt">"…sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan…"</p>
-              <p class="note">The proposal recommends the combination and cites nothing showing that the combination works. Marked empty, not agreed: an empty slot is not a yes.</p>
+              <p class="note">"Sebaiknya dilakukan" is a recommendation, not a finding: the proposal cites nothing showing that the combination works. Marked empty, not agreed: an empty slot is not a yes.</p>
             </a>
           </li>
         </ol>
@@ -312,7 +373,7 @@
   </section>
 
   <section id="ledger" aria-labelledby="ledger-h">
-    <h2 id="ledger-h">4. Response ledger <span class="badge b-illus">Illustration, not real responses</span></h2>
+    <h2 id="ledger-h">4. Response ledger <span class="badge b-flag">Illustration, not real responses</span></h2>
     <p class="meta">This is the shape a ledger would take: who holds a claim, what they answered, and when. Every row below is an illustration. No institution has been contacted about this proposal, and no institution has answered.</p>
     <table class="ledger">
       <thead>
@@ -323,7 +384,7 @@
           <td data-label="Institution">Language reviewer (illustration)</td>
           <td data-label="Claim">Claim 2</td>
           <td data-label="Response status">Held, referent unclear</td>
-          <td data-label="Date">17 Dec 2026</td>
+          <td data-label="Date">Illustrative</td>
         </tr>
         <tr>
           <td data-label="Institution">District health office (illustration)</td>
@@ -363,19 +424,66 @@
   // Everything visible comes from the URL fragment and CSS :target.
   // This only mirrors the fragment onto the claim card, for browsers without :has().
   var cards = Array.prototype.slice.call(document.querySelectorAll('a.claim'));
+  var nows = Array.prototype.slice.call(document.querySelectorAll('.selnow .now'));
 
   function sync(){
     var key = (location.hash || '').replace('#','').trim();
+    var lit = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#text [data-q]'), function(el){
+      var on = el.getAttribute('data-q') === key;
+      el.classList.toggle('hl', on);
+      if (on) lit = el;
+    });
     cards.forEach(function(c){
       var on = c.getAttribute('href') === '#' + key;
       c.classList.toggle('active', on);
       if (on) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current');
     });
-    var lit = document.querySelector('#text [data-q]:target');
     document.body.classList.toggle('has-selection', !!lit);
+    if (lit) document.body.setAttribute('data-sel', key);
+    else document.body.removeAttribute('data-sel');
+    nows.forEach(function(el){
+      el.style.display = (lit && el.getAttribute('data-for') === key) ? 'inline-block' : '';
+    });
   }
 
+  // A claim click sets the fragment without the browser's scroll-to-anchor, which
+  // would push the pinned proposal column off screen. :target still follows the URL,
+  // so the sentence lights up exactly as it does with the script off.
+  function select(href){
+    var id = href.replace('#','');
+    if (history.pushState) history.pushState(null, '', '#' + id);
+    else location.hash = id;
+    var target = document.getElementById(id);
+    if (target && window.matchMedia('(min-width:900px)').matches){
+      var box = document.getElementById('text');
+      var top = target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+      box.scrollTop = Math.max(0, top - 16);
+    }
+    sync();
+  }
+  var wide = window.matchMedia('(min-width:900px)');
+  cards.forEach(function(c){
+    c.addEventListener('click', function(ev){
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+      // On a phone the page scrolls to the sentence as usual; only the pinned
+      // desktop column needs the click taken over.
+      if (!wide.matches) return;
+      ev.preventDefault();
+      select(c.getAttribute('href'));
+    });
+  });
+  var clear = document.querySelector('.selnow .clear');
+  if (clear){
+    clear.addEventListener('click', function(ev){
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault();
+      if (history.pushState) history.pushState(null, '', location.pathname + location.search);
+      sync();
+    });
+  }
   window.addEventListener('hashchange', sync);
+  window.addEventListener('popstate', sync);
   sync();
 })();
 </script>
