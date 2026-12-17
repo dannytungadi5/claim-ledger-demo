@@ -33,7 +33,6 @@
     font-size:1rem;line-height:1.6;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1080px;margin:0 auto;padding:0 28px 0}
   @media (max-width:900px){.wrap{padding:0 20px}}
-  @media (max-width:900px){.screen{padding:32px 0 56px}.s1{min-height:calc(100svh - 88px)}}
 
   /* ---------- the page grid: 96px gutter, then the measure ---------- */
   .grid{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);column-gap:24px;align-items:start}
@@ -52,15 +51,12 @@
     background:var(--ink);transform:translateY(-.04em)}
 
   /* ---------- screens: a plate in a printed report ---------- */
-  .screen{border-bottom:1px solid var(--line-strong);padding:48px 0 96px;position:relative}
+  .screen{border-bottom:1px solid var(--line-strong);padding:96px 0 96px;position:relative}
   .screen:first-of-type{border-top:1px solid var(--line-strong)}
-  .s1{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 120px)}
-  .screen + .screen{padding-top:96px}
   .folio{position:absolute;top:16px;right:0;font-family:var(--sans);font-size:.82rem;
     letter-spacing:.12em;color:var(--label);font-variant-numeric:tabular-nums}
   @media (max-width:900px){
-    .screen{padding-bottom:56px}
-    .screen + .screen{padding-top:56px}
+    .screen{padding:56px 0 56px}
     .folio{top:10px}
   }
 
@@ -96,10 +92,10 @@
   .grip:focus-visible .knob{outline:2px solid var(--ink);outline-offset:3px}
 
   /* the figure sits outside the wipe: label, hairline, number */
-  .figswap{position:relative;margin:56px 0 0;padding:0;text-align:center;border-top:1px solid var(--ink)}
-  .figlabel{display:block;margin:0 0 8px;font-family:var(--sans);font-size:.82rem;line-height:1.4;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--label);order:-1}
-  .figswap .figlabel{position:relative;top:-1px}
+  .figswap{position:relative;margin:56px 0 0;padding:0;text-align:center}
+  .figlabel{display:block;margin:0 0 16px;font-family:var(--sans);font-size:.82rem;line-height:1.4;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+  .figrule{height:1px;background:var(--ink);margin:0 0 16px}
   .figbox{position:relative;height:clamp(3.4rem,7.4vw,5.6rem)}
   .fig{position:absolute;left:0;right:0;top:0;display:block;font-family:var(--serif);font-weight:400;
     font-size:clamp(3rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.02em;
@@ -244,6 +240,7 @@
           </div>
           <div class="figswap" id="figswap" aria-live="polite">
             <span class="figlabel" id="figlabel">Indonesian version</span>
+            <div class="figrule"></div>
             <div class="figbox"><b class="fig fig-id">15,43%</b><b class="fig fig-ban">4.3</b></div>
           </div>
           <p class="oneline">One sentence, two versions, and only one figure can be right.</p>
