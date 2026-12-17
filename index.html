@@ -63,20 +63,26 @@
   .v{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.6;margin:0;
     width:100%;color:var(--ink)}
   .pre{display:block;text-align:left}
-  .figrow{display:block;text-align:center;margin:.22em 0 0}
-  .fig{display:inline-block;font-family:var(--serif);font-weight:400;
-    font-size:clamp(2.9rem,9.4vw,7rem);line-height:1.04;letter-spacing:-.02em;
-    font-variant-numeric:tabular-nums;margin:.12em 0 .04em;color:var(--ink)}
+  .figswap{position:relative;text-align:center;margin:.3em 0 0;
+    font-size:clamp(2.9rem,9.4vw,7rem);line-height:1.05;height:1.05em}
+  .figswap .fig{position:absolute;left:0;right:0;top:0;font-size:1em;margin:0;line-height:1.05;
+    transition:opacity 150ms var(--ease),transform 150ms var(--ease)}
+  .fig-ban{opacity:0;transform:translateY(4px);visibility:hidden}
+  .figswap.is-ban .fig-id{opacity:0;transform:translateY(4px);visibility:hidden}
+  .figswap.is-ban .fig-ban{opacity:1;transform:none;visibility:visible}
+  html:not(.js) .figswap{height:auto}
+  html:not(.js) .figswap .fig{position:static;visibility:visible;opacity:1;transform:none;margin:0 0 .1em}
+  .fig{display:block;font-family:var(--serif);font-weight:400;
+    line-height:1.04;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
   .post{display:inline;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);margin-left:.06em}
 
   .grip{display:none}
   @media (max-width:560px){.labels{letter-spacing:.04em;font-size:1rem;gap:12px}}
-  html.js .stage{padding-bottom:58px}
   html.js .layer.id{clip-path:polygon(0 0, calc(var(--x) - 8px ) 0, calc(var(--x) - 8px - 0.19px ) 4.17%, calc(var(--x) - 8px + 0.24px ) 8.33%, calc(var(--x) - 8px + 1.70px ) 12.50%, calc(var(--x) - 8px - 0.14px ) 16.67%, calc(var(--x) - 8px + 0.03px ) 20.83%, calc(var(--x) - 8px + 0.35px ) 25.00%, calc(var(--x) - 8px - 1.26px ) 29.17%, calc(var(--x) - 8px + 0.05px ) 33.33%, calc(var(--x) - 8px + 0.52px ) 37.50%, calc(var(--x) - 8px + 1.17px ) 41.67%, calc(var(--x) - 8px - 1.62px ) 45.83%, calc(var(--x) - 8px - 0.79px ) 50.00%, calc(var(--x) - 8px - 1.64px ) 54.17%, calc(var(--x) - 8px + 1.24px ) 58.33%, calc(var(--x) - 8px + 0.77px ) 62.50%, calc(var(--x) - 8px - 1.83px ) 66.67%, calc(var(--x) - 8px + 1.93px ) 70.83%, calc(var(--x) - 8px + 1.86px ) 75.00%, calc(var(--x) - 8px + 0.62px ) 79.17%, calc(var(--x) - 8px + 0.46px ) 83.33%, calc(var(--x) - 8px - 1.37px ) 87.50%, calc(var(--x) - 8px - 1.94px ) 91.67%, calc(var(--x) - 8px + 0.11px ) 95.83%, calc(var(--x) - 8px ) 100%, 0 100%)}
   html.js .layer.ban{clip-path:polygon(calc(var(--x) + 8px ) 0, 100% 0, 100% 100%, calc(var(--x) + 8px ) 100%, calc(var(--x) + 8px + 0.11px ) 95.83%, calc(var(--x) + 8px - 1.94px ) 91.67%, calc(var(--x) + 8px - 1.37px ) 87.50%, calc(var(--x) + 8px + 0.46px ) 83.33%, calc(var(--x) + 8px + 0.62px ) 79.17%, calc(var(--x) + 8px + 1.86px ) 75.00%, calc(var(--x) + 8px + 1.93px ) 70.83%, calc(var(--x) + 8px - 1.83px ) 66.67%, calc(var(--x) + 8px + 0.77px ) 62.50%, calc(var(--x) + 8px + 1.24px ) 58.33%, calc(var(--x) + 8px - 1.64px ) 54.17%, calc(var(--x) + 8px - 0.79px ) 50.00%, calc(var(--x) + 8px - 1.62px ) 45.83%, calc(var(--x) + 8px + 1.17px ) 41.67%, calc(var(--x) + 8px + 0.52px ) 37.50%, calc(var(--x) + 8px + 0.05px ) 33.33%, calc(var(--x) + 8px - 1.26px ) 29.17%, calc(var(--x) + 8px + 0.35px ) 25.00%, calc(var(--x) + 8px + 0.03px ) 20.83%, calc(var(--x) + 8px - 0.14px ) 16.67%, calc(var(--x) + 8px + 1.70px ) 12.50%, calc(var(--x) + 8px + 0.24px ) 8.33%, calc(var(--x) + 8px - 0.19px ) 4.17%)}
-  html.js .grip{display:block;position:absolute;top:0;bottom:58px;left:var(--x,72%);width:1px;
+  html.js .grip{display:block;position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;
     background:var(--ink);transform:translateX(-.5px);touch-action:none;cursor:ew-resize}
-  .knob{position:absolute;bottom:0;left:50%;width:34px;height:52px;transform:translate(-50%,100%);
+  .knob{position:absolute;top:0;left:50%;width:34px;height:52px;transform:translate(-50%,-50%);
     display:flex;align-items:center;justify-content:center;gap:3px;
     background:var(--paper-card);border:1px solid var(--ink);border-radius:3px;
     box-shadow:0 2px 0 rgba(25,23,19,.06);color:var(--ink)}
@@ -167,9 +173,10 @@
       <div class="labels"><span>Versi Indonesia</span><span>Versi Bali</span></div>
       <div class="stage" id="stage">
         <div class="layers" id="layers">
-        <div class="layer id" lang="id"><span class="tag">Versi Indonesia</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span><span class="figrow"><b class="fig">15,43%</b><span class="post"></span></span></p></div>
-        <div class="layer ban" lang="ban"><span class="tag">Versi Bali</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span><span class="figrow"><b class="fig">4.3</b><span class="post"></span></span></p></div>
+        <div class="layer id" lang="id"><span class="tag">Versi Indonesia</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span></p></div>
+        <div class="layer ban" lang="ban"><span class="tag">Versi Bali</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span></p></div>
         </div>
+        <div class="figswap" id="figswap" aria-live="polite"><b class="fig fig-id">15,43%</b><b class="fig fig-ban">4.3</b></div>
         <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Geser garis: kiri versi Indonesia, kanan versi Bali" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 persen"><span class="knob"><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M6 1 1.5 6 6 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1 1 5.5 6 1 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></div>
       </div>
     </div>
@@ -242,23 +249,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
   window.addEventListener('resize', align);
 
-  // the numbers sit in the middle; the line starts clear of them and only
-  // stops inside one if the reader drags it there
-  function span(){
-    var sr = stage.getBoundingClientRect();
-    var l = 100, r = 0;
-    [].forEach.call(document.querySelectorAll('.fig'), function(f){
-      var b = f.getBoundingClientRect();
-      l = Math.min(l, (b.left - sr.left) / sr.width * 100);
-      r = Math.max(r, (b.right - sr.left) / sr.width * 100);
-    });
-    return { l: l, r: r };
-  }
-  var sp = span();
-  window.addEventListener('resize', function(){ sp = span(); });
-  var HOME = Math.min(94, sp.r + 2);
-  var AWAY = Math.max(6, sp.l - 2);
-
+  var figswap = document.getElementById('figswap');
+  var HOME = 50, AWAY = 44;
   var x = HOME;
   function set(v){
     x = Math.max(0, Math.min(100, v));
@@ -266,18 +258,15 @@
     grip.style.left = x + '%';
     grip.setAttribute('aria-valuenow', Math.round(x));
     grip.setAttribute('aria-valuetext', Math.round(x) + ' persen');
+    // the figure lives outside the wipe: it swaps whole, it is never cut
+    if (figswap) figswap.classList.toggle('is-ban', x < 50);
   }
   set(HOME);
 
   var dragging = false;
-  function place(v){
-    // a light detent: the line does not rest inside a figure, it slips past it
-    if (v > sp.l - 1 && v < sp.r + 1) v = (v < (sp.l + sp.r) / 2) ? sp.l - 1 : sp.r + 1;
-    set(v);
-  }
   function fromEvent(ev){
     var r = stage.getBoundingClientRect();
-    place(((ev.clientX - r.left) / r.width) * 100);
+    set(((ev.clientX - r.left) / r.width) * 100);
   }
   stage.addEventListener('pointerdown', function(ev){
     dragging = true; stage.setPointerCapture(ev.pointerId); fromEvent(ev); ev.preventDefault();
@@ -287,17 +276,17 @@
     stage.addEventListener(t, function(ev){ dragging = false; try{stage.releasePointerCapture(ev.pointerId);}catch(e){} });
   });
   grip.addEventListener('keydown', function(ev){
-    var k = ev.key, step = 2;
-    if (k === 'ArrowLeft' || k === 'ArrowDown') { place(x - step); ev.preventDefault(); }
-    else if (k === 'ArrowRight' || k === 'ArrowUp') { place(x + step); ev.preventDefault(); }
+    var k = ev.key;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') { set(x - 2); ev.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'ArrowUp') { set(x + 2); ev.preventDefault(); }
     else if (k === 'Home') { set(0); ev.preventDefault(); }
     else if (k === 'End') { set(100); ev.preventDefault(); }
   });
 
-  // one move on arrival: out to the Balinese figure and back, so the swap is seen
+  // one move on arrival: across the halfway mark and back, so the figure is seen swapping
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
-    var t0 = null, dur = 1600;
+    var t0 = null, dur = 1100;
     function step(t){
       if (t0 === null) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
