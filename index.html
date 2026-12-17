@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One proposal, nine claims, one ledger</title>
+<style>
+  :root{
+    --paper:#fbfaf7;
+    --ink:#1b1b19;
+    --muted:#5d5a53;
+    --line:#ddd8cd;
+    --hl:#ffe6a3;
+    --hl-edge:#e0b23c;
+    --quote:#2f6f4f;
+    --none:#6b6862;
+    --empty:#a8341f;
+    --blocked:#5b4a8a;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  header.top{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  .kicker{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 8px;font-weight:700;
+  }
+  h1{font-size:clamp(1.5rem,4.6vw,2.2rem);line-height:1.18;margin:0 0 10px;letter-spacing:-.01em}
+  .opener{font-size:1.02rem;margin:0;color:#2a2a26;max-width:62ch}
+  h2{font-size:1.06rem;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px}
+  section{margin:0 0 40px;scroll-margin-top:16px}
+  .meta{font-size:.9rem;color:var(--muted);margin:0 0 14px;max-width:70ch}
+  a{color:#1d4f7c}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--hl-edge);outline-offset:2px}
+
+  .cols{display:block}
+  @media (min-width:900px){
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:34px;align-items:start}
+    .sticky{position:sticky;top:16px}
+  }
+
+  #text{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 18px;font-size:1rem;
+  }
+  #text p{margin:0 0 1em}
+  #text p:last-child{margin-bottom:0}
+  #text [data-q]{
+    transition:background-color .18s ease, box-shadow .18s ease;
+    border-radius:3px;
+    padding:1px 0;
+  }
+  #text [data-q].hl{
+    background:var(--hl);
+    box-shadow:0 0 0 2px var(--hl), 0 0 0 4px rgba(224,178,60,.28);
+  }
+  .attr{
+    font-size:.86rem;color:var(--muted);margin:14px 0 0;padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+
+  .claims-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+  .hint{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+  ol.claims{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .claim{
+    display:block;width:100%;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 13px;font:inherit;color:inherit;
+  }
+  .claim:hover{border-color:#b9b2a2}
+  .claim.active{border-color:var(--hl-edge);box-shadow:0 0 0 2px rgba(224,178,60,.35)}
+  .claim-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+  .num{
+    font-variant-numeric:tabular-nums;font-weight:700;font-size:.82rem;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;
+    padding:0 7px;line-height:1.6;
+  }
+  .badge{
+    font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
+    border-radius:4px;padding:2px 6px;border:1px solid currentColor;
+  }
+  .b-quote{color:var(--quote)}
+  .b-none{color:var(--none)}
+  .b-empty{color:var(--empty);border-style:dashed}
+  .b-illus{color:var(--blocked);border-style:dotted}
+  .claim p{margin:0;font-size:.95rem}
+  .claim .excerpt{
+    margin-top:7px;font-size:.85rem;color:var(--muted);
+    border-left:3px solid var(--line);padding-left:9px;
+  }
+  .claim .note{margin-top:7px;font-size:.85rem;color:#3d3a34}
+  .blocked-box{
+    margin-top:9px;border:1px solid var(--blocked);border-radius:8px;
+    padding:9px 10px;background:#f6f3fc;
+  }
+  .blocked-box .lbl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blocked);font-weight:700}
+  .blocked-box p{margin:4px 0 0;font-size:.88rem}
+
+  .dissent-grid{display:grid;gap:12px}
+  @media (min-width:700px){.dissent-grid{grid-template-columns:1fr 1fr}}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .side h3{margin:0 0 6px;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+  .side .big{font-size:1.5rem;font-weight:700;margin:0 0 4px;font-variant-numeric:tabular-nums}
+  .side p{margin:0 0 8px;font-size:.9rem}
+  .side blockquote{margin:0;font-size:.86rem;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}
+  .not-merged{
+    margin:12px 0 0;font-size:.86rem;color:#3d3a34;border-left:3px solid var(--hl-edge);
+    padding-left:10px;
+  }
+
+  table.ledger{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.ledger th,table.ledger td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.ledger th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  table.ledger tr:last-child td{border-bottom:0}
+  @media (max-width:640px){
+    table.ledger thead{display:none}
+    table.ledger,table.ledger tbody,table.ledger tr,table.ledger td{display:block;width:100%}
+    table.ledger tr{border-bottom:1px solid var(--line);padding:6px 0}
+    table.ledger tr:last-child{border-bottom:0}
+    table.ledger td{border:0;padding:4px 12px}
+    table.ledger td::before{
+      content:attr(data-label);display:block;font-size:.68rem;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;
+    }
+  }
+
+  footer{
+    border-top:2px solid var(--ink);padding-top:18px;font-size:.9rem;color:#33302b;
+  }
+  footer p{margin:0 0 .8em}
+  .small{font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="kicker">Demonstration · one proposal · labels assigned by hand</p>
+    <h1>One proposal, nine claims, one ledger</h1>
+    <p class="opener">This page splits one real Wikithon proposal into nine claims and ties each claim to the sentence it came from. It is not a pilot, not a product, and no language model is running behind it.</p>
+  </header>
+
+  <section id="source" aria-labelledby="source-h">
+    <h2 id="source-h">1. The proposal, as written</h2>
+    <p class="meta">A response to the Ngirangin Lanjaran Wikithon, in Indonesian, reproduced word for word. <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" target="_blank" rel="noopener noreferrer">Source page on the BASAibu wiki</a>. The author's name has been removed from this page and is not reproduced here.</p>
+
+    <div class="cols">
+      <div class="sticky">
+        <div id="text" lang="id">
+          <p>Tingginya jumlah perokok di Indonesia masih menjadi persoalan yang belum terselesaikan hingga saat ini. <span data-q="q1 q2">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif, dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun.</span> <span data-q="q3">Angka tersebut menunjukkan bahwa remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran.</span> <span data-q="q4">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau.</span></p>
+          <p>Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan <span data-q="q5">PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun</span>. Namun, <span data-q="q6">efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya</span>. Di sisi lain, berbagai penelitian menunjukkan bahwa pendekatan edukatif juga memberikan dampak yang signifikan. <span data-q="q7">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape</span>, sedangkan <span data-q="q8">program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</span>. Oleh karena itu, <span data-q="q9">upaya menekan angka perokok remaja sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</span></p>
+          <p class="attr">Text as published, with the author's name removed. Any highlight on this page is added by this demonstration, never by the wiki.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="claims-head">
+          <h2 style="margin-bottom:0">2. The nine claims</h2>
+        </div>
+        <p class="hint">Tap or click a claim. Its sentence lights up in the proposal on the left, or above on a phone.</p>
+
+        <ol class="claims">
+          <li>
+            <button class="claim" type="button" data-q="q1" aria-pressed="false">
+              <span class="claim-top"><span class="num">1</span><span class="badge b-quote">Quote present</span></span>
+              <p>Indonesia had about 70 million active smokers, per the 2023 Indonesian Health Survey.</p>
+              <p class="excerpt">"…Indonesia memiliki sekitar 70 juta perokok aktif…"</p>
+              <p class="note">Source named in the text (SKI 2023). No link to the survey's own publication, so the number cannot be traced from this page alone.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q2" aria-pressed="false">
+              <span class="claim-top"><span class="num">2</span><span class="badge b-quote">Quote present</span><span class="badge b-illus">Blocked, illustration</span></span>
+              <p>7.4% of those smokers are aged 10 to 18.</p>
+              <p class="excerpt">"…dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun."</p>
+              <div class="blocked-box">
+                <span class="lbl">Held by a language steward · illustration</span>
+                <p>Reason on record: "7,4% di antaranya" can be read as 7.4% of active smokers or 7.4% of that age group in the population, and the Balinese version of the same sentence does not settle it. The claim stays held until a reviewer of the source language resolves the referent. No steward has actually reviewed this proposal; this box shows what a held claim looks like.</p>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q3" aria-pressed="false">
+              <span class="claim-top"><span class="num">3</span><span class="badge b-none">No source</span></span>
+              <p>Adolescents stay exposed through their surroundings, their peers, and how easily cigarettes are bought.</p>
+              <p class="excerpt">"…pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran."</p>
+              <p class="note">A causal claim with no study, survey or dataset attached to it.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q4" aria-pressed="false">
+              <span class="claim-top"><span class="num">4</span><span class="badge b-none">No source</span></span>
+              <p>Smoking also raises the economic burden through the cost of treating tobacco-related illness.</p>
+              <p class="excerpt">"…berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan…"</p>
+              <p class="note">No cost figure and no reference, so the size of that burden is not stated anywhere in the proposal.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q5" aria-pressed="false">
+              <span class="claim-top"><span class="num">5</span><span class="badge b-quote">Quote present</span></span>
+              <p>Government Regulation 28/2024 bans single-stick sales, restricts promotion and advertising, and bans sales to anyone under 21.</p>
+              <p class="excerpt">"…PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan…"</p>
+              <p class="note">The instrument is named, so a reader can check the regulation itself. The text does not cite an article or a date of enactment.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q6" aria-pressed="false">
+              <span class="claim-top"><span class="num">6</span><span class="badge b-none">No source</span></span>
+              <p>Whether the regulation works depends on enforcement and on public compliance, not on the rule existing.</p>
+              <p class="excerpt">"…konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya."</p>
+              <p class="note">Reasonable, and still unsupported here: no enforcement data, no compliance study.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q7" aria-pressed="false">
+              <span class="claim-top"><span class="num">7</span><span class="badge b-none">No source</span></span>
+              <p>Infographics on the harm of nicotine improve how well adolescents understand the risks of smoking and vaping.</p>
+              <p class="excerpt">"…Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja…"</p>
+              <p class="note">"Dinilai mampu" points at studies that are never named. No author, year or effect size.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q8" aria-pressed="false">
+              <span class="claim-top"><span class="num">8</span><span class="badge b-quote">Quote present</span><span class="badge b-illus">Conflicting versions</span></span>
+              <p>The TEKO programme raised participants' knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p>
+              <p class="excerpt">"…meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka… sebesar 15,43%."</p>
+              <p class="note">Two figures, no study cited. The attitude figure is also the claim in dispute between language versions, below.</p>
+            </button>
+          </li>
+          <li>
+            <button class="claim" type="button" data-q="q9" aria-pressed="false">
+              <span class="claim-top"><span class="num">9</span><span class="badge b-empty">Empty</span></span>
+              <p>Combining firm policy, sustained education and family, school and community involvement lowers adolescent smoking.</p>
+              <p class="excerpt">"…sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan…"</p>
+              <p class="note">The proposal recommends the combination and cites nothing showing that the combination works. Marked empty, not agreed: an empty slot is not a yes.</p>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="dissent" aria-labelledby="dissent-h">
+    <h2 id="dissent-h">3. Two versions, one figure, kept apart</h2>
+    <p class="meta">The same proposal is published in Balinese, Indonesian and English on the source page. On one figure the Balinese text and the Indonesian text disagree. They are shown side by side, not averaged and not merged into one number.</p>
+    <div class="dissent-grid">
+      <div class="side">
+        <h3>Indonesian and English versions</h3>
+        <p class="big">15,43%</p>
+        <p>Attitude toward smoking, after the TEKO programme.</p>
+        <blockquote lang="id">"…memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%."</blockquote>
+      </div>
+      <div class="side">
+        <h3>Balinese version</h3>
+        <p class="big">4,3</p>
+        <p>The same attitude measure, in the same sentence.</p>
+        <blockquote lang="ban">"…nincapang sikapnyane majeng ring ngroko antuk 4.3"</blockquote>
+      </div>
+    </div>
+    <p class="not-merged">Kept as a conflict: 15,43% and 4,3 cannot both describe the same result. Until a source-language reviewer settles which text is right, this page records both and reports neither as the number.</p>
+  </section>
+
+  <section id="ledger" aria-labelledby="ledger-h">
+    <h2 id="ledger-h">4. Response ledger <span class="badge b-illus">Illustration, not real responses</span></h2>
+    <p class="meta">This is the shape a ledger would take: who holds a claim, what they answered, and when. Every row below is an illustration. No institution has been contacted about this proposal, and no institution has answered.</p>
+    <table class="ledger">
+      <thead>
+        <tr><th scope="col">Institution</th><th scope="col">Claim</th><th scope="col">Response status</th><th scope="col">Date</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Institution">Language reviewer (illustration)</td>
+          <td data-label="Claim">Claim 2</td>
+          <td data-label="Response status">Held, referent unclear</td>
+          <td data-label="Date">17 Dec 2026</td>
+        </tr>
+        <tr>
+          <td data-label="Institution">District health office (illustration)</td>
+          <td data-label="Claim">Claim 1</td>
+          <td data-label="Response status">No response</td>
+          <td data-label="Date">—</td>
+        </tr>
+        <tr>
+          <td data-label="Institution">Partner school (illustration)</td>
+          <td data-label="Claim">Claim 7</td>
+          <td data-label="Response status">Asked for the underlying study</td>
+          <td data-label="Date">—</td>
+        </tr>
+        <tr>
+          <td data-label="Institution">Programme office (illustration)</td>
+          <td data-label="Claim">Claim 8</td>
+          <td data-label="Response status">Figures disputed across language versions</td>
+          <td data-label="Date">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <h2 style="margin-bottom:8px">5. What this page is not</h2>
+    <p>This is a demonstration on a single proposal. It is not a pilot, not a service, and not evidence that the approach has been tested at scale.</p>
+    <p>The claims were split and labelled by hand to show the shape of the output this work aims for. There is no language model, no extraction pipeline and no automatic checking behind this page; every label, status and highlight was written by a person.</p>
+    <p>The response ledger and the steward hold are illustrations, marked as such, and involve no real institution and no real reviewer. The numbers shown are the ones the proposal itself states; none of them was verified independently, and the two conflicting figures are left in conflict on purpose.</p>
+    <p>The proposal author's name has been removed. The text is otherwise reproduced as published, under the source page linked above. Adding highlights does not change the text.</p>
+    <p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var claims = Array.prototype.slice.call(document.querySelectorAll('.claim'));
+  var marks = Array.prototype.slice.call(document.querySelectorAll('#text [data-q]'));
+
+  function clear(){
+    claims.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+    marks.forEach(function(m){ m.classList.remove('hl'); });
+  }
+
+  function select(claim){
+    var keys = (claim.getAttribute('data-q') || '').split(/\s+/).filter(Boolean);
+    clear();
+    claim.classList.add('active');
+    claim.setAttribute('aria-pressed','true');
+    var first = null;
+    marks.forEach(function(m){
+      var own = (m.getAttribute('data-q') || '').split(/\s+/);
+      var hit = keys.some(function(k){ return own.indexOf(k) !== -1; });
+      if (hit){
+        m.classList.add('hl');
+        if (!first) first = m;
+      }
+    });
+    if (first && typeof first.scrollIntoView === 'function'){
+      first.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+
+  claims.forEach(function(claim){
+    claim.addEventListener('click', function(){ select(claim); });
+  });
+
+  function fromHash(){
+    var key = (location.hash || '').replace('#','').trim();
+    if (!key) return;
+    claims.forEach(function(c){
+      if ((c.getAttribute('data-q') || '').split(/\s+/).indexOf(key) !== -1) select(c);
+    });
+  }
+
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') clear();
+  });
+})();
+</script>
+</body>
+</html>
