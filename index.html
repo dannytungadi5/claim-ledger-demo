@@ -44,7 +44,7 @@
 
   /* ---------- screen one: the wipe ---------- */
   .s1{padding:38px 0 26px;min-height:calc(100svh - 130px);display:flex;flex-direction:column;justify-content:center}
-  .herowrap{width:100%;max-width:920px;margin:0 auto}
+  .herowrap{width:100%;max-width:780px;margin:0 auto}
   .stage{position:relative;padding:0}
   .labels{display:flex;justify-content:space-between;gap:20px;font-size:1rem;line-height:1.3;
     letter-spacing:.09em;text-transform:uppercase;color:var(--ink-mute);
@@ -56,21 +56,27 @@
   html:not(.js) .layer .tag{display:block;font-size:1rem;letter-spacing:.09em;text-transform:uppercase;
     color:var(--ink-mute);margin:0 0 6px}
   html:not(.js) .layer + .layer{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
-  html.js .layer.ban{position:absolute;inset:0;background:var(--paper);clip-path:inset(0 0 0 var(--x,50%))}
-  .v{font-family:var(--serif);font-size:clamp(1.32rem,2.4vw,2rem);line-height:1.5;margin:0;
-    max-width:40ch;color:var(--ink)}
-  .pre{display:block}
+  html.js .layer{background:var(--paper)}
+  html.js .layer.id{position:relative;z-index:1}
+  html.js .layer.ban{position:absolute;inset:0;z-index:2}
+  html.js .layers{position:relative}
+  .v{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.6;margin:0;
+    width:100%;color:var(--ink)}
+  .pre{display:block;text-align:justify;text-align-last:justify;hyphens:auto}
+  .figrow{display:block;text-align:center;margin:.22em 0 0}
   .fig{display:inline-block;font-family:var(--serif);font-weight:400;
     font-size:clamp(2.9rem,9.4vw,7rem);line-height:1.04;letter-spacing:-.02em;
     font-variant-numeric:tabular-nums;margin:.12em 0 .04em;color:var(--ink)}
-  .post{display:inline;font-family:var(--serif);font-size:clamp(1.32rem,2.4vw,2rem)}
+  .post{display:inline;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);margin-left:.06em}
 
   .grip{display:none}
   @media (max-width:560px){.labels{letter-spacing:.04em;font-size:1rem;gap:12px}}
-  html.js .stage{padding-bottom:50px}
-  html.js .grip{display:block;position:absolute;top:0;bottom:50px;left:var(--x,50%);width:1px;
+  html.js .stage{padding-bottom:58px}
+  html.js .layer.id{clip-path:polygon(0 0, calc(var(--x) - 8px ) 0, calc(var(--x) - 8px - 0.19px ) 4.17%, calc(var(--x) - 8px + 0.24px ) 8.33%, calc(var(--x) - 8px + 1.70px ) 12.50%, calc(var(--x) - 8px - 0.14px ) 16.67%, calc(var(--x) - 8px + 0.03px ) 20.83%, calc(var(--x) - 8px + 0.35px ) 25.00%, calc(var(--x) - 8px - 1.26px ) 29.17%, calc(var(--x) - 8px + 0.05px ) 33.33%, calc(var(--x) - 8px + 0.52px ) 37.50%, calc(var(--x) - 8px + 1.17px ) 41.67%, calc(var(--x) - 8px - 1.62px ) 45.83%, calc(var(--x) - 8px - 0.79px ) 50.00%, calc(var(--x) - 8px - 1.64px ) 54.17%, calc(var(--x) - 8px + 1.24px ) 58.33%, calc(var(--x) - 8px + 0.77px ) 62.50%, calc(var(--x) - 8px - 1.83px ) 66.67%, calc(var(--x) - 8px + 1.93px ) 70.83%, calc(var(--x) - 8px + 1.86px ) 75.00%, calc(var(--x) - 8px + 0.62px ) 79.17%, calc(var(--x) - 8px + 0.46px ) 83.33%, calc(var(--x) - 8px - 1.37px ) 87.50%, calc(var(--x) - 8px - 1.94px ) 91.67%, calc(var(--x) - 8px + 0.11px ) 95.83%, calc(var(--x) - 8px ) 100%, 0 100%)}
+  html.js .layer.ban{clip-path:polygon(calc(var(--x) + 8px ) 0, 100% 0, 100% 100%, calc(var(--x) + 8px ) 100%, calc(var(--x) + 8px + 0.11px ) 95.83%, calc(var(--x) + 8px - 1.94px ) 91.67%, calc(var(--x) + 8px - 1.37px ) 87.50%, calc(var(--x) + 8px + 0.46px ) 83.33%, calc(var(--x) + 8px + 0.62px ) 79.17%, calc(var(--x) + 8px + 1.86px ) 75.00%, calc(var(--x) + 8px + 1.93px ) 70.83%, calc(var(--x) + 8px - 1.83px ) 66.67%, calc(var(--x) + 8px + 0.77px ) 62.50%, calc(var(--x) + 8px + 1.24px ) 58.33%, calc(var(--x) + 8px - 1.64px ) 54.17%, calc(var(--x) + 8px - 0.79px ) 50.00%, calc(var(--x) + 8px - 1.62px ) 45.83%, calc(var(--x) + 8px + 1.17px ) 41.67%, calc(var(--x) + 8px + 0.52px ) 37.50%, calc(var(--x) + 8px + 0.05px ) 33.33%, calc(var(--x) + 8px - 1.26px ) 29.17%, calc(var(--x) + 8px + 0.35px ) 25.00%, calc(var(--x) + 8px + 0.03px ) 20.83%, calc(var(--x) + 8px - 0.14px ) 16.67%, calc(var(--x) + 8px + 1.70px ) 12.50%, calc(var(--x) + 8px + 0.24px ) 8.33%, calc(var(--x) + 8px - 0.19px ) 4.17%)}
+  html.js .grip{display:block;position:absolute;top:0;bottom:58px;left:var(--x,50%);width:1px;
     background:var(--ink);transform:translateX(-.5px);touch-action:none;cursor:ew-resize}
-  .knob{position:absolute;bottom:0;left:50%;width:34px;height:52px;transform:translate(-50%,50%);
+  .knob{position:absolute;bottom:0;left:50%;width:34px;height:52px;transform:translate(-50%,100%);
     display:flex;align-items:center;justify-content:center;gap:3px;
     background:var(--paper-card);border:1px solid var(--ink);border-radius:3px;
     box-shadow:0 2px 0 rgba(25,23,19,.06);color:var(--ink)}
@@ -88,13 +94,15 @@
     font-weight:600;color:var(--ink);margin:0 0 18px}
   .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
     list-style:none;margin:0 0 24px;padding:0}
-  @media (max-width:420px){.tiles{gap:8px}}
-  .tiles a{display:flex;align-items:center;justify-content:space-between;gap:8px;
-    min-height:70px;padding:12px 14px;text-decoration:none;color:inherit;
+  @media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+  .tiles a{display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+    min-height:96px;padding:12px 14px;text-decoration:none;color:inherit;
     background:var(--paper-card);border:1px solid var(--line);border-radius:2px;
     transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),border-color 150ms var(--ease)}
+  .ttop{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .tnum{font-family:var(--serif);font-size:1.8rem;line-height:1;color:var(--ink-soft);
     font-variant-numeric:tabular-nums}
+  .tphrase{font-size:1rem;line-height:1.25;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tdot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
   .d-quote{background:var(--green)}
   .d-none{background:var(--amber)}
@@ -159,8 +167,8 @@
       <div class="labels"><span>Versi Indonesia</span><span>Versi Bali</span></div>
       <div class="stage" id="stage">
         <div class="layers" id="layers">
-        <div class="layer " lang="id"><span class="tag">Versi Indonesia</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span><b class="fig">15,43%</b><span class="post">.</span></p></div>
-        <div class="layer ban" lang="ban"><span class="tag">Versi Bali</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span><b class="fig">4,3</b><span class="post"></span></p></div>
+        <div class="layer id" lang="id"><span class="tag">Versi Indonesia</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span><span class="figrow"><b class="fig">15,43%</b><span class="post"></span></span></p></div>
+        <div class="layer ban" lang="ban"><span class="tag">Versi Bali</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span><span class="figrow"><b class="fig">4.3</b><span class="post"></span></span></p></div>
         </div>
         <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Geser garis: kiri versi Indonesia, kanan versi Bali" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 persen"><span class="knob"><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M6 1 1.5 6 6 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1 1 5.5 6 1 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></div>
       </div>
@@ -171,15 +179,15 @@
   <section class="s2" id="klaim" aria-labelledby="klaim-h">
     <h2 id="klaim-h">Sembilan klaim</h2>
     <ol class="tiles">
-      <li><a href="#c1" aria-label="Klaim 1, Quote present"><span class="tnum">1</span><span class="tdot d-quote"></span></a></li>
-      <li><a href="#c2" aria-label="Klaim 2, Held"><span class="tnum">2</span><span class="tdot d-held"></span></a></li>
-      <li><a href="#c3" aria-label="Klaim 3, No source"><span class="tnum">3</span><span class="tdot d-none"></span></a></li>
-      <li><a href="#c4" aria-label="Klaim 4, No source"><span class="tnum">4</span><span class="tdot d-none"></span></a></li>
-      <li><a href="#c5" aria-label="Klaim 5, Quote present"><span class="tnum">5</span><span class="tdot d-quote"></span></a></li>
-      <li><a href="#c6" aria-label="Klaim 6, No source"><span class="tnum">6</span><span class="tdot d-none"></span></a></li>
-      <li><a href="#c7" aria-label="Klaim 7, No source"><span class="tnum">7</span><span class="tdot d-none"></span></a></li>
-      <li><a href="#c8" aria-label="Klaim 8, Quote present"><span class="tnum">8</span><span class="tdot d-quote"></span></a></li>
-      <li><a href="#c9" aria-label="Klaim 9, Empty"><span class="tnum">9</span><span class="tdot d-empty"></span></a></li>
+      <li><a href="#c1" aria-label="Klaim 1, Quote present, 70 juta perokok"><span class="ttop"><span class="tnum">1</span><span class="tdot d-quote"></span></span><span class="tphrase">70 juta perokok</span></a></li>
+      <li><a href="#c2" aria-label="Klaim 2, Held, 7,4 persen"><span class="ttop"><span class="tnum">2</span><span class="tdot d-held"></span></span><span class="tphrase">7,4 persen</span></a></li>
+      <li><a href="#c3" aria-label="Klaim 3, No source, remaja rentan"><span class="ttop"><span class="tnum">3</span><span class="tdot d-none"></span></span><span class="tphrase">remaja rentan</span></a></li>
+      <li><a href="#c4" aria-label="Klaim 4, No source, beban ekonomi"><span class="ttop"><span class="tnum">4</span><span class="tdot d-none"></span></span><span class="tphrase">beban ekonomi</span></a></li>
+      <li><a href="#c5" aria-label="Klaim 5, Quote present, PP 28/2024"><span class="ttop"><span class="tnum">5</span><span class="tdot d-quote"></span></span><span class="tphrase">PP 28/2024</span></a></li>
+      <li><a href="#c6" aria-label="Klaim 6, No source, penegakan"><span class="ttop"><span class="tnum">6</span><span class="tdot d-none"></span></span><span class="tphrase">penegakan</span></a></li>
+      <li><a href="#c7" aria-label="Klaim 7, No source, infografis nikotin"><span class="ttop"><span class="tnum">7</span><span class="tdot d-none"></span></span><span class="tphrase">infografis nikotin</span></a></li>
+      <li><a href="#c8" aria-label="Klaim 8, Quote present, 23,12 persen"><span class="ttop"><span class="tnum">8</span><span class="tdot d-quote"></span></span><span class="tphrase">23,12 persen</span></a></li>
+      <li><a href="#c9" aria-label="Klaim 9, Empty, rekomendasi"><span class="ttop"><span class="tnum">9</span><span class="tdot d-empty"></span></span><span class="tphrase">rekomendasi</span></a></li>
     </ol>
     <div class="detailwrap">
       <p class="pick">Pilih satu petak untuk melihat kalimat sumbernya.</p>
@@ -271,7 +279,7 @@
       if (t0 === null) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
       var e = 1 - Math.pow(1 - p, 2);
-      set(50 + 7 * Math.sin(Math.PI * e));
+      set(50 + 6 * Math.sin(Math.PI * e));
       if (p < 1) requestAnimationFrame(step);
       else set(50);
     }
